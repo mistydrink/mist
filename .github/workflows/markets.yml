@@ -1,0 +1,26 @@
+name: markets
+on:
+  schedule:
+    - cron: '17 22 * * 1-5'
+    - cron: '17 12 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/markets.mjs, .github/workflows/markets.yml]
+permissions:
+  contents: write
+concurrency: markets
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/markets.mjs
+      - run: |
+          git config user.name misty
+          git config user.email 78385680+mistydrink@users.noreply.github.com
+          git add data/markets.json
+          git diff --cached --quiet || (git commit -m "Update market data" && git push)
