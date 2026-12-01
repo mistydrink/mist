@@ -50,5 +50,6 @@ for (const a of LIST) {
   out.symbols[a.s] = { name: a.name, d: pts.map(p => p[0]), c: pts.map(p => +p[1].toFixed(dec)) };
 }
 if (!Object.keys(out.symbols).length) { console.log('no data'); process.exit(1); }
+fs.mkdirSync('data', { recursive: true });
 fs.writeFileSync(file, JSON.stringify(out));
 console.log('ok', Object.keys(out.symbols).join(' '));
