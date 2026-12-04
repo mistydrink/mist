@@ -357,6 +357,23 @@ body.glow main{filter:drop-shadow(0 0 40px rgba(230,193,230,.5))}
         </div>
       </div>
       <div class="proj" style="margin-top:56px;padding-top:48px;border-top:1px solid var(--line)">
+        <div class="mock"><img src="img/moonrise.webp" width="1380" height="900" loading="lazy" decoding="async" alt="Moonrise landing page: a moon behind ribbed glass with the headline A trading agent for the overnight session"></div>
+        <div>
+          <h3>Moonrise</h3>
+          <p class="lead">The product page for a trading agent that watches five index futures overnight and calls the setups it trusts. It opens with an ASCII moonrise that builds the whole first screen out of glyphs, then hands off to a live WebGL moon that follows your cursor and pulses on market ticks.</p>
+          <ul>
+            <li>ASCII intro rendered in Rust and WebAssembly, under 190 KB for the whole page</li>
+            <li>Live prices, backtest figures and a call card from the agent</li>
+            <li>Pricing, FAQ, legal pages and a Go backend for accounts and Stripe</li>
+            <li>Reduced motion and no-WebGL fallbacks</li>
+          </ul>
+          <div class="chips"><span class="chip">Rust</span><span class="chip">WebAssembly</span><span class="chip">WebGL</span><span class="chip">Go</span><span class="chip">Fintech</span><span class="chip">In development</span></div>
+          <div class="btns">
+            <a class="btn pri" href="https://moonrise-sigma.vercel.app/" target="_blank" rel="noopener">Open live site ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="proj" style="margin-top:56px;padding-top:48px;border-top:1px solid var(--line)">
         <div class="mock" style="position:relative">
           <svg id="mkt" viewBox="0 0 460 300" role="group" aria-label="Stock and token prices" font-family="Inter,system-ui,sans-serif"><rect width="460" height="300" rx="12" fill="#0e0a14"/></svg>
           <span class="lockbadge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private</span>
