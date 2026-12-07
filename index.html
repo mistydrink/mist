@@ -32,7 +32,7 @@ button{font:inherit;color:inherit}
 
 /* ---------- glass ---------- */
 .glass{
-  background:var(--grain),linear-gradient(180deg,rgba(18,18,18,.84),rgba(8,8,8,.9));
+  background:var(--grain),linear-gradient(180deg,rgba(18,18,18,.78),rgba(8,8,8,.86));
   -webkit-backdrop-filter:blur(10px) saturate(0);backdrop-filter:blur(10px) saturate(0);
   border:1px solid var(--line);
   box-shadow:0 30px 80px rgba(0,0,0,.6);
@@ -42,7 +42,7 @@ button{font:inherit;color:inherit}
 .backdrop{position:fixed;inset:-30px;z-index:0;pointer-events:none;will-change:transform}
 .bd{position:absolute;inset:0;background:center 30%/cover no-repeat;opacity:0;transition:opacity 1.2s ease;filter:grayscale(1) contrast(1.05)}
 .bd.on{opacity:1}
-.backdrop::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(10,10,10,.55),rgba(10,10,10,.88) 75%),var(--grain)}
+.backdrop::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(10,10,10,.3),rgba(10,10,10,.75) 80%),var(--grain)}
 #snow2{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}
 
 /* ---------- menu bar ---------- */
@@ -80,7 +80,7 @@ html.locked,html.locked body{overflow:hidden}
 .hero .roles{margin:20px 0 0;display:grid;gap:8px;font-size:clamp(16px,1.6vw,20px);font-weight:500;color:var(--ink);text-shadow:0 2px 12px #000000}
 .hero .roles span{display:flex;align-items:center;gap:10px}
 .hero .roles span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink);flex:none}
-.hint{position:absolute;left:50%;bottom:104px;transform:translateX(-50%);font-size:clamp(18px,2.2vw,24px);font-weight:600;letter-spacing:-.01em;color:var(--ink);text-shadow:0 2px 16px rgba(122,122,122,.9);text-align:center;white-space:nowrap;background:none;border:0;padding:8px 14px;cursor:pointer;font-family:inherit;border-radius:12px}
+.hint{position:absolute;left:50%;bottom:104px;transform:translateX(-50%);font-size:clamp(18px,2.2vw,24px);font-weight:600;letter-spacing:-.01em;color:var(--ink);text-shadow:none;text-align:center;white-space:nowrap;background:none;border:0;padding:8px 14px;cursor:pointer;font-family:inherit;border-radius:12px;padding:16px 26px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:var(--grain),rgba(10,10,10,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .hint:hover{color:#ffffff}
 .hint.nudge{animation:nudge .5s}
 @keyframes nudge{30%{transform:translate(-50%,-10px)}60%{transform:translate(-50%,3px)}}
@@ -502,7 +502,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const PLANET = '<svg viewBox="0 0 40 40"><defs><radialGradient id="tp" cx=".35" cy=".3"><stop offset="0" stop-color="#e1e1e1"/><stop offset="1" stop-color="#7a7a7a"/></radialGradient></defs><rect width="40" height="40" rx="10" fill="#1d1d1d"/><circle cx="20" cy="20" r="9" fill="url(#tp)"/><ellipse cx="20" cy="20" rx="16" ry="5" fill="none" stroke="#e5e5e5" stroke-width="1.6" transform="rotate(-22 20 20)"/></svg>';
+const PLANET = '<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#161616"/><path d="M5 31 16 12l5.5 9 3.5-5 10 15z" fill="#e8e8e8"/><path d="M16 12l3.3 5.4-1.9 1.4-1.4-1.3-1.6 1.5-1.4-1.1z" fill="#161616"/></svg>';
 
 /* =========================================================
    notifications + dialogs
@@ -538,21 +538,20 @@ function dialog(html, buttons) {
    easter egg tracker
    ========================================================= */
 const EGGS = [
-  ['konami', 'Warp drive', 'an old cheat code still works here'],
-  ['hawking', 'Hawking radiation', 'type the name of a famous physicist'],
-  ['pluto', 'Justice for Pluto', 'poke the planet in the menu bar a few times'],
-  ['mars', 'Martian time', 'check the clock'],
-  ['spaghetti', 'Spaghettified', 'close a window'],
-  ['trash', 'Empty the void', 'the trash in the dock goes deep'],
-  ['comet', 'Comet catcher', 'keep an eye on the sky'],
-  ['sudo', 'Houston, we have a problem', 'ask the terminal for more power'],
-  ['ping', 'Interplanetary ping', 'ping something far away'],
+  ['konami', 'Avalanche', 'an old cheat code still works here'],
+  ['summit', 'Summit push', 'type where every climber is headed'],
+  ['flag', 'Plant the flag', 'poke the mountain in the menu bar a few times'],
+  ['nepal', 'Nepal time', 'check the clock'],
+  ['blown', 'Gone with the wind', 'close a window'],
+  ['trash', 'Into the crevasse', 'the trash in the dock goes deep'],
+  ['comet', 'Shooting star', 'keep an eye on the sky'],
+  ['sudo', 'Base camp, we have a problem', 'ask the terminal for more power'],
+  ['ping', 'Radio check', 'ping a mountain'],
   ['answer', 'The answer', 'type the answer to everything'],
-  ['poke', "Don't poke the void", 'click the black hole itself'],
-  ['escape', 'Impossible escape', 'restart the universe after you fall in'],
-  ['idle', 'Lost in space', 'go quiet for a while'],
-  ['rocket', 'Rocket rescue', 'some ships can still be saved before they fall in'],
-  ['dyson', 'Type III civilization', 'only 1 in 20 visits get visitors'],
+  ['poke', "Don't push the climber", 'click the climber'],
+  ['escape', 'Down and up again', 'restart the climb after you reach the top'],
+  ['idle', 'Yeti sighting', 'go quiet for a while'],
+  ['mori', 'Lone climber', 'type the surname of a certain manga climber'],
 ];
 let found = {};
 try { found = JSON.parse(localStorage.getItem('misty-eggs') || '{}') || {}; } catch (e) { found = {}; }
@@ -563,7 +562,7 @@ function award(id) {
   const egg = EGGS.find(e => e[0] === id);
   const n = Object.keys(found).length;
   toast(`Easter egg found: ${egg[1]}`, `${n} of ${EGGS.length} discovered.`);
-  if (n === EGGS.length) setTimeout(() => toast('100% complete', 'You are now a certified astronaut. Houston is proud.'), 1200);
+  if (n === EGGS.length) setTimeout(() => toast('100% complete', 'You are now a certified mountaineer. Base camp is proud.'), 1200);
   return true;
 }
 function showEggs() {
@@ -595,9 +594,10 @@ const MT = (() => {
     uv=(uv-.5)*uS+uC;
     uv=(uv-uFocus)/uZoom+uFocus;
     float d=texture2D(uDep,uv).r;
-    vec2 p=uv+uM*(d-.3)*.045;
+    vec2 k=uM*.024/uZoom;
+    vec2 p=uv+k*(d-.3);
     d=texture2D(uDep,p).r;
-    p=uv+uM*(d-.3)*.045;
+    p=uv+k*(d-.3);
     p.y+=sin(p.x*40.+uT*30.)*.002*uPulse*d;
     float g=texture2D(uImg,p).r;
     g+=(h(gl_FragCoord.xy+fract(uT)*91.)-.5)*.06;
@@ -645,9 +645,9 @@ const MT = (() => {
     canvas.width = Math.max(1, Math.round(W * s)); canvas.height = Math.max(1, Math.round(H * s));
   }
   function view() {
-    const ra = W / Math.max(H, 1), ri = IW / IH, m = 1.07;
+    const ra = W / Math.max(H, 1), ri = IW / IH, m = 1.12;
     const s = ra > ri ? [1 / m, ri / ra / m] : [ra / ri / m, 1 / m];
-    const cx = clamp(FOCUS[0] - (ra > ri ? 0 : .02), s[0] / 2, 1 - s[0] / 2);
+    const mg = Math.min(.03, (1 - s[0]) / 2 * .8), cx = clamp(FOCUS[0], s[0] / 2 + mg, 1 - s[0] / 2 - mg);
     return { s, c: [cx, .5] };
   }
   function zoomAt(p) { return 1 + Math.pow(ease(p), 1.6) * 2.4; }
@@ -797,7 +797,7 @@ function bhWake() {
   clearTimeout(bhIdle);
   bhIdle = setTimeout(() => { bhExit.classList.add('idle'); document.documentElement.classList.add('idle'); }, 2500);
 }
-function enterBlackHole() {
+function enterMountain() {
   if (bhOnly) return;
   bhOnly = true;
   if (!introActive) restartIntro(true);
@@ -807,29 +807,29 @@ function enterBlackHole() {
   bhWake();
   toast('Just the Mountain', 'All the easter eggs are still out there. Press Esc to go back.');
 }
-function exitBlackHole() {
+function exitMountain() {
   if (!bhOnly) return;
   bhOnly = false;
   document.documentElement.classList.remove('bh-only', 'idle');
   clearTimeout(bhIdle);
   history.replaceState(null, '', location.pathname + location.search);
 }
-bhExit.addEventListener('click', exitBlackHole);
+bhExit.addEventListener('click', exitMountain);
 ['mousemove', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, bhWake, { passive: true }));
-addEventListener('keydown', e => { if (bhOnly && e.key === 'Escape' && !document.querySelector('.scrim')) exitBlackHole(); });
-addEventListener('hashchange', () => { location.hash === '#mountain' ? enterBlackHole() : exitBlackHole(); });
-if (location.hash === '#mountain') enterBlackHole();
+addEventListener('keydown', e => { if (bhOnly && e.key === 'Escape' && !document.querySelector('.scrim')) exitMountain(); });
+addEventListener('hashchange', () => { location.hash === '#mountain' ? enterMountain() : exitMountain(); });
+if (location.hash === '#mountain') enterMountain();
 
 /* =========================================================
    snowstorm: depth layered flakes that drift with the cursor
    ========================================================= */
 const Snow = (() => {
   const small = innerWidth < 700 || (navigator.hardwareConcurrency || 8) <= 4;
-  const N = reduce ? 90 : small ? 260 : 620;
+  const N = reduce ? 120 : small ? 360 : 900;
   const flakes = Array.from({ length: N }, () => mk(true));
   function mk(any) {
     const z = Math.pow(Math.random(), 1.8);
-    return { x: Math.random(), y: any ? Math.random() : -.05, z, ph: Math.random() * 6.28, s: .5 + z * 3.4 + (Math.random() < .03 ? 4 : 0) };
+    return { x: Math.random(), y: any ? Math.random() : -.05, z, ph: Math.random() * 6.28, s: 1 + z * 4.6 + (Math.random() < .04 ? 5 : 0) };
   }
   const views = [$('#snow'), $('#snow2')].map(cv => ({ cv, x: cv.getContext('2d'), W: 0, H: 0 }));
   function size() {
@@ -846,31 +846,44 @@ const Snow = (() => {
     const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; t += dt;
     const v = views[introActive ? 0 : 1];
     const p = introActive && MT ? MT.st.p : 0;
-    const storm = introActive ? .35 + p * 1.6 : .22;
+    const storm = introActive ? .5 + p * 1.5 : .22;
     gust *= Math.exp(-dt * .7);
     wind = lerp(wind, (Math.sin(t * .23) * .6 + Math.sin(t * .71) * .25) * storm + gust * 3, Math.min(1, dt * 1.5));
     m.sx = lerp(m.sx, m.x, Math.min(1, dt * 3)); m.sy = lerp(m.sy, m.y, Math.min(1, dt * 3));
     const { x, W, H } = v;
     x.clearRect(0, 0, W, H);
-    const count = Math.round(N * (introActive ? clamp(.55 + p * .8) : .45) * (1 + Math.min(gust, 1)));
-    x.fillStyle = '#fff';
+    const count = Math.round(N * (introActive ? clamp(.7 + p * .6) : .45) * (1 + Math.min(gust, 1)));
+    const B = [[], [], []], big = [];
+    const tail = .01 + (introActive ? p * .04 : 0) + gust * .02, fade = introActive ? 1 : .55;
     for (let i = 0; i < flakes.length; i++) {
       const f = flakes[i];
       const sp = (.03 + f.z * .16) * (1 + storm * .9 + gust);
-      f.y += sp * dt * (H > W ? .7 : 1);
-      f.x += (wind * (.04 + f.z * .14) + Math.sin(t * 1.3 + f.ph) * .006) * dt;
+      const vx = wind * (.04 + f.z * .14) + Math.sin(t * 1.3 + f.ph) * .006, vy = sp * (H > W ? .7 : 1);
+      f.y += vy * dt; f.x += vx * dt;
       if (f.y > 1.05 || f.x < -.1 || f.x > 1.1) { Object.assign(f, mk(false)); if (wind > .4) { f.x = -.05; f.y = Math.random(); } else if (wind < -.4) { f.x = 1.05; f.y = Math.random(); } }
       if (i >= count) continue;
       const px = (f.x + m.sx * f.z * .035) * W, py = (f.y + m.sy * f.z * .02) * H;
-      const a = (.25 + f.z * .7) * (introActive ? 1 : .55);
-      x.globalAlpha = a;
-      if (f.s > 3.2) {
-        const g = x.createRadialGradient(px, py, 0, px, py, f.s);
-        g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-        x.fillStyle = g; x.beginPath(); x.arc(px, py, f.s, 0, 6.283); x.fill(); x.fillStyle = '#fff';
-      } else { x.beginPath(); x.arc(px, py, f.s * .5, 0, 6.283); x.fill(); }
+      if (f.s > 6) { big.push(px, py, f.s); continue; }
+      B[f.z < .3 ? 0 : f.z < .65 ? 1 : 2].push(px, py, px - vx * W * tail, py - vy * H * tail);
     }
-    x.globalAlpha = 1;
+    x.lineCap = 'round';
+    const LW = [1.1, 2, 3.4], AL = [.4, .65, .9];
+    for (let k = 0; k < 3; k++) {
+      const b = B[k];
+      if (!b.length) continue;
+      for (const [col, w, a] of [['0,0,0', LW[k] + 1.6, .16], ['255,255,255', LW[k], AL[k]]]) {
+        x.strokeStyle = `rgba(${col},${(a * fade).toFixed(3)})`; x.lineWidth = w;
+        x.beginPath();
+        for (let n = 0; n < b.length; n += 4) { x.moveTo(b[n], b[n + 1]); x.lineTo(b[n + 2], b[n + 3]); }
+        x.stroke();
+      }
+    }
+    for (let n = 0; n < big.length; n += 3) {
+      const px = big[n], py = big[n + 1], r = big[n + 2];
+      const g = x.createRadialGradient(px, py, 0, px, py, r);
+      g.addColorStop(0, `rgba(255,255,255,${(.9 * fade).toFixed(2)})`); g.addColorStop(.6, `rgba(240,240,240,${(.45 * fade).toFixed(2)})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+      x.fillStyle = g; x.beginPath(); x.arc(px, py, r, 0, 6.283); x.fill();
+    }
     raf = requestAnimationFrame(frame);
   }
   function kick() { if (!raf && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
@@ -933,7 +946,7 @@ const revealObs = new IntersectionObserver(es => es.forEach(en => { if (en.isInt
 $$('.reveal').forEach(el => revealObs.observe(el));
 
 /* =========================================================
-   menu bar: universe menu, clock (Earth / Mars)
+   menu bar: mountain menu, clock (local / Nepal)
    ========================================================= */
 const logo = $('#logo'), umenu = $('#umenu');
 let logoClicks = [];
@@ -945,40 +958,36 @@ logo.addEventListener('click', e => {
   if (logoClicks.length >= 5) {
     logoClicks = []; umenu.classList.remove('open');
     logo.classList.add('spin'); setTimeout(() => logo.classList.remove('spin'), 700);
-    award('pluto') && toast('Justice for Pluto', 'Demoted in 2006, still a planet in our hearts.');
+    award('flag') && toast('Flag planted', 'Five clicks and you are on top.');
   }
 });
 document.addEventListener('click', () => { umenu.classList.remove('open'); logo.setAttribute('aria-expanded', false); });
 umenu.addEventListener('click', e => {
   const act = e.target.closest('button')?.dataset.act;
-  if (act === 'about') aboutUniverse();
+  if (act === 'about') aboutMountain();
   if (act === 'eggs') showEggs();
-  if (act === 'bhonly') enterBlackHole();
-  if (act === 'bigbang') { scrollTo(0, 0); restartIntro(); toast('Big Bang restarted', 'Universe rebooting… estimated time: 13.8 billion years.'); }
+  if (act === 'bhonly') enterMountain();
+  if (act === 'bigbang') { scrollTo(0, 0); restartIntro(); toast('Back to base camp', 'Rope up. The summit is still there.'); }
 });
-function aboutUniverse() {
-  dialog(`<svg width="84" height="84" viewBox="0 0 84 84"><defs><radialGradient id="au"><stop offset=".48" stop-color="#000000"/><stop offset=".53" stop-color="#e1e1e1"/><stop offset=".62" stop-color="#959595"/><stop offset="1" stop-color="#2e2e2e" stop-opacity="0"/></radialGradient></defs><circle cx="42" cy="42" r="42" fill="url(#au)"/></svg>
-    <h3>The Universe</h3><p style="margin:0;color:var(--dim);font-size:14px">Version 13.8 billion years</p>
-    <div class="meta"><div>Processor<b>1 singularity</b></div><div>Memory<b>∞ (mostly dark matter)</b></div>
-    <div>Startup Disk<b>Big Bang HD</b></div><div>Visitors here<b>you</b></div></div>`,
-    [['More Info…', () => toast('More info', 'About 95% of the universe is dark matter and dark energy. We are working on the docs.')], ['OK', null, true]]);
+function aboutMountain() {
+  dialog(`<svg width="84" height="84" viewBox="0 0 84 84"><rect width="84" height="84" rx="20" fill="#161616"/><path d="M8 66 34 22l12 20 8-11 22 35z" fill="#ececec"/><path d="M34 22l7 11.6-4 3-3-2.8-3.6 3.4-3-2.4z" fill="#161616"/></svg>
+    <h3>The Mountain</h3><p style="margin:0;color:var(--dim);font-size:14px">Elevation 8,849 m</p>
+    <div class="meta"><div>Oxygen<b>a third of sea level</b></div><div>Route<b>solo, no bottled oxygen</b></div>
+    <div>Base camp<b>this page</b></div><div>Climbers here<b>you</b></div></div>`,
+    [['More Info…', () => toast('More info', 'Above 8,000 m is called the death zone: there is not enough oxygen to stay for long.')], ['OK', null, true]]);
 }
 const clock = $('#clock');
-let marsMode = false;
-function marsTime() {
-  const jdtt = Date.now() / 86400000 + 2440587.5 + 69.184 / 86400;
-  const msd = (jdtt - 2405522.0028779) / 1.0274912517;
-  const hrs = ((msd % 1) + 1) % 1 * 24;
-  const hh = Math.floor(hrs), mm = Math.floor((hrs - hh) * 60);
-  return `Mars ${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')} MTC`;
+let nepalMode = false;
+function nepalTime() {
+  return 'Kathmandu ' + new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kathmandu', hour: '2-digit', minute: '2-digit' }) + ' NPT';
 }
 function tick() {
-  clock.textContent = marsMode ? marsTime()
+  clock.textContent = nepalMode ? nepalTime()
     : new Date().toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' });
 }
 clock.addEventListener('click', () => {
-  marsMode = !marsMode; tick();
-  if (marsMode && award('mars')) toast('Martian time', 'A day on Mars (a sol) is about 24 hours 40 minutes.');
+  nepalMode = !nepalMode; tick();
+  if (nepalMode && award('nepal')) toast('Nepal time', 'Nepal runs 5 hours 45 minutes ahead of UTC, one of the few quarter hour time zones.');
 });
 tick(); setInterval(tick, 1000);
 
@@ -990,10 +999,10 @@ $$('.win').forEach(win => {
   if (!r || r.tagName !== 'BUTTON') return;
   r.addEventListener('click', () => {
     win.classList.remove('back'); win.classList.add('sucked');
-    award('spaghetti');
+    award('blown');
     setTimeout(() => {
       win.classList.remove('sucked'); void win.offsetWidth; win.classList.add('back');
-      toast('Window recovered', 'Hawking radiation spat it back out.');
+      toast('Window recovered', 'A sherpa carried it back up.');
     }, 2300);
   });
   y.addEventListener('click', () => win.classList.toggle('min'));
@@ -1005,18 +1014,18 @@ $$('.win').forEach(win => {
    tech stack + terminal
    ========================================================= */
 const STACK = [
-  ['Rust', 'Rs', '#909090', '#424242', 'compiled. the borrow checker has approved your flight plan.'],
-  ['Java', 'Ja', '#828282', '#5c5c5c', 'JVM warmed up. Minecraft mods loading, no creepers detected.'],
-  ['Go', 'Go', '#a1a1a1', '#646464', 'go version: Golang. 10,000 goroutines launched into low orbit.'],
-  ['TypeScript', 'TS', '#9a9a9a', '#525252', 'types check out. no undefined objects in this solar system.'],
-  ['JavaScript', 'JS', '#c5c5c5', '#5e5e5e', 'running in your browser right now. that black hole? JavaScript.'],
+  ['Rust', 'Rs', '#909090', '#424242', 'compiled. the borrow checker approved your route.'],
+  ['Java', 'Ja', '#828282', '#5c5c5c', 'JVM warmed up. Minecraft mods loading, no creepers on the ridge.'],
+  ['Go', 'Go', '#a1a1a1', '#646464', 'go version: Golang. 10,000 goroutines roped together.'],
+  ['TypeScript', 'TS', '#9a9a9a', '#525252', 'types check out. no undefined footholds on this wall.'],
+  ['JavaScript', 'JS', '#c5c5c5', '#5e5e5e', 'running in your browser right now. that snowstorm? JavaScript.'],
   ['Lua', 'Lua', '#969696', '#292929', 'lua loaded. scripts are running inside the game world now.'],
-  ['HTML', 'HT', '#848484', '#636363', 'structure loaded. every page in this galaxy starts here.'],
+  ['HTML', 'HT', '#848484', '#636363', 'structure loaded. every page on this mountain starts here.'],
   ['CSS', 'CSS', '#adadad', '#3e3e3e', 'styles applied. every panel you see? all CSS.'],
-  ['Swift', 'Sw', '#a5a5a5', '#727272', 'built for iPhone. tested in low earth orbit.'],
-  ['Kotlin', 'Kt', '#b2b2b2', '#909090', 'android build ready. null safety, like a good space suit.'],
-  ['C#', 'C#', '#b4b4b4', '#464646', 'compiled. .NET thrusters online.'],
-  ['C++', 'C++', '#9a9a9a', '#424242', 'compiled with zero overhead. close to the metal, close to the stars.'],
+  ['Swift', 'Sw', '#a5a5a5', '#727272', 'built for iPhone. tested at altitude.'],
+  ['Kotlin', 'Kt', '#b2b2b2', '#909090', 'android build ready. null safety, like a good belay.'],
+  ['C#', 'C#', '#b4b4b4', '#464646', 'compiled. .NET anchors set.'],
+  ['C++', 'C++', '#9a9a9a', '#424242', 'compiled with zero overhead. close to the metal, close to the summit.'],
 ];
 const PAL = ['background:var(--grain),linear-gradient(145deg,#9d9d9d,#515151);color:#0e0e0e', 'background:var(--grain),linear-gradient(145deg,#212121,#101010);color:#9d9d9d;box-shadow:inset 0 0 0 1px rgba(157,157,157,.35),0 10px 24px rgba(0,0,0,.45)', 'background:var(--grain),linear-gradient(145deg,#d9d9d9,#969696);color:#0e0e0e'];
 $('#apps').innerHTML = STACK.map(([n, ab, a, b], i) =>
@@ -1029,38 +1038,38 @@ $$('.app').forEach(b => b.addEventListener('click', () => {
   out('% launch ' + n.toLowerCase(), 'c'); out(msg);
 }));
 const CMDS = {
-  help: () => 'commands: whoami  ls  stack  projects  contact  github  date  ping <planet>  launch  warp  hawking  clear  exit',
-  whoami: () => 'misty: web developer, game developer, fintech developer. currently orbiting a black hole.',
+  help: () => 'commands: whoami  ls  stack  projects  contact  github  date  ping <peak>  climb  avalanche  summit  clear  exit',
+  whoami: () => 'misty: web developer, game developer, fintech developer. currently somewhere above the clouds.',
   ls: () => 'projects/  experience/  stack/  contact.txt  .secrets/',
-  'ls .secrets': () => 'ls: .secrets: permission denied (it is past the event horizon)',
+  'ls .secrets': () => 'ls: .secrets: permission denied (buried under the snow)',
   stack: () => STACK.map(s => s[0]).join(' · '),
   projects: () => 'open-review  →  https://mistydrink.github.io/open-review/',
   contact: () => 'mistydrinkm@gmail.com',
   'cat contact.txt': () => 'mistydrinkm@gmail.com',
   github: () => 'https://github.com/mistydrink',
-  date: () => new Date().toString() + '\n' + marsTime(),
-  exit: () => 'there is no exit. you are inside a black hole.',
+  date: () => new Date().toString() + '\n' + nepalTime(),
+  exit: () => 'there is no way down until the storm passes.',
   clear: () => { tout.textContent = ''; return null; },
-  warp: () => { warp(); return 'engaging warp drive…'; },
-  hawking: () => { doHawking(); return 'emitting Hawking radiation…'; },
-  'summon kardashev': () => { Scene.forceDyson(); restartIntro(true); scrollTo(0, 0); return 'opening a channel to a Type III civilization… go back to the black hole.'; },
+  avalanche: () => { warp(); return 'triggering an avalanche…'; },
+  summit: () => { doSummit(); return 'making the summit push…'; },
+  mori: () => { doMori(); return null; },
   42: () => { award('answer'); return 'the answer to life, the universe and everything.'; },
-  launch: () => {
-    [3, 2, 1].forEach((n, i) => setTimeout(() => out(`T-${n}`), 500 * (i + 1)));
-    setTimeout(() => { out('liftoff. we have liftoff.'); warp(); }, 2000);
-    return 'ignition sequence start…';
+  climb: () => {
+    ['crampons on', 'rope tied in', 'ice axe ready'].forEach((m, i) => setTimeout(() => out(m), 500 * (i + 1)));
+    setTimeout(() => { out('climbing.'); doSummit(); }, 2000);
+    return 'gearing up…';
   },
 };
-const PINGS = { moon: 'about 1.3 seconds each way', mars: 'between about 3 and 22 minutes each way, depending on where both planets are', sun: 'about 8 minutes 20 seconds', pluto: 'about 5.5 hours each way. pluto says hi.' };
+const PINGS = { everest: '8,849 m. no reply, the radio froze above 8,000 m', k2: '8,611 m. reply delayed by a storm', denali: '6,190 m. reply in 2 days, waiting on a weather window', basecamp: '5,364 m. instant reply, the tea is ready' };
 function run(raw) {
   const cmd = raw.trim().toLowerCase();
   if (!cmd) return;
   out('% ' + raw, 'c');
-  if (cmd.startsWith('sudo')) { award('sudo'); out('misty is not in the sudoers file. This incident will be reported to Houston.'); return; }
+  if (cmd.startsWith('sudo')) { award('sudo'); out('misty is not in the sudoers file. This incident will be reported to base camp.'); return; }
   if (cmd.startsWith('ping')) {
     const target = cmd.split(/\s+/)[1] || '';
-    if (PINGS[target]) { award('ping'); out(`PING ${target}: light travel time ${PINGS[target]}.`); }
-    else out('usage: ping moon | mars | sun | pluto');
+    if (PINGS[target]) { award('ping'); out(`PING ${target}: ${PINGS[target]}.`); }
+    else out('usage: ping everest | k2 | denali | basecamp');
     return;
   }
   const f = CMDS[cmd];
@@ -1068,7 +1077,7 @@ function run(raw) {
   if (res) out(res);
 }
 tin.addEventListener('keydown', e => { if (e.key === 'Enter') { run(tin.value); tin.value = ''; } e.stopPropagation(); });
-out('Last login: just now on ttys042 (event horizon)');
+out('Last login: just now on ttys042 (base camp)');
 out('type "help" to see what this terminal can do.');
 
 /* =========================================================
@@ -1089,9 +1098,9 @@ $('#copy').addEventListener('click', async () => {
 /* =========================================================
    dock
    ========================================================= */
-const ico = (a, b, inner) => `<svg viewBox="0 0 50 50"><defs><linearGradient id="d${a.slice(1)}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="50" height="50" rx="12" fill="url(#d${a.slice(1)})"/>${inner}</svg>`;
+const ico = (a, b, inner) => `<svg viewBox="0 0 50 50"><defs><linearGradient id="d${a.slice(1)}${b.slice(1)}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="50" height="50" rx="12" fill="url(#d${a.slice(1)}${b.slice(1)})"/>${inner}</svg>`;
 const DOCK = [
-  ['#welcome', 'Home', ico('#b2b2b2', '#464646', '<circle cx="25" cy="25" r="9" fill="#ffffff"/><ellipse cx="25" cy="25" rx="17" ry="5.5" fill="none" stroke="#ffffff" stroke-width="2.4" transform="rotate(-22 25 25)"/>')],
+  ['#welcome', 'Home', ico('#b2b2b2', '#464646', '<path d="M9 36 21 15l6 10 4-5 10 16z" fill="#ffffff"/><path d="M21 15l3 5-1.8 1.3-1.3-1.2-1.5 1.4-1.3-1z" fill="#6a6a6a"/>')],
   ['#projects', 'Projects', ico('#c6c6c6', '#636363', '<path d="M11 17a3 3 0 0 1 3-3h7l3 3h12a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3z" fill="#ffffff"/>')],
   ['#experience', 'Experience', ico('#d0d0d0', '#747474', '<rect x="11" y="18" width="28" height="18" rx="3" fill="#ffffff"/><path d="M20 18v-3a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3" fill="none" stroke="#ffffff" stroke-width="2.6"/>')],
   ['#stack', 'Terminal', ico('#2a2a2a', '#0f0f0f', '<path d="M14 18l7 6-7 6" fill="none" stroke="#e5e5e5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 32h11" stroke="#e5e5e5" stroke-width="3" stroke-linecap="round"/>')],
@@ -1101,7 +1110,7 @@ const DOCK = [
 const dock = $('#dock');
 dock.innerHTML = DOCK.map(([href, label, svg]) =>
   `<a href="${href}"${href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''} aria-label="${label}">${svg}<span class="tip">${label}</span></a>`).join('')
-  + `<span class="sep"></span><button id="trash" aria-label="Black Hole (Trash)"><svg viewBox="0 0 50 50"><defs><radialGradient id="tr"><stop offset=".4" stop-color="#000000"/><stop offset=".47" stop-color="#e1e1e1"/><stop offset=".58" stop-color="#959595"/><stop offset=".85" stop-color="#2e2e2e"/><stop offset="1" stop-color="#2e2e2e" stop-opacity="0"/></radialGradient></defs><circle cx="25" cy="25" r="24" fill="url(#tr)"/></svg><span class="tip">Black Hole (Trash)</span></button>`;
+  + `<span class="sep"></span><button id="trash" aria-label="Crevasse (Trash)"><svg viewBox="0 0 50 50"><defs><linearGradient id="trg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset="1" stop-color="#9a9a9a"/></linearGradient></defs><rect width="50" height="50" rx="12" fill="url(#trg)"/><path d="M27 6 22 17l7 7-8 9 5 6-3 7" fill="none" stroke="#111" stroke-width="4.5" stroke-linejoin="round"/></svg><span class="tip">Crevasse (Trash)</span></button>`;
 const dockItems = $$('a,button', dock);
 if (!reduce) {
   dock.addEventListener('mousemove', e => dockItems.forEach(it => {
@@ -1111,51 +1120,60 @@ if (!reduce) {
   dock.addEventListener('mouseleave', () => dockItems.forEach(it => it.style.setProperty('--s', 1)));
 }
 $('#trash').addEventListener('click', () => dialog(
-  `<h3>Empty the Black Hole?</h3><p style="color:var(--dim);font-size:14px;margin:6px 0 0">Are you sure you want to permanently erase the items in the Black Hole? Information can't be destroyed, so this may take a while.</p>`,
+  `<h3>Empty the Crevasse?</h3><p style="color:var(--dim);font-size:14px;margin:6px 0 0">Are you sure? Whatever falls into a crevasse usually stays there.</p>`,
   [['Cancel'], ['Empty', () => {
     const tr = $('#trash').getBoundingClientRect();
     dockItems.slice(0, -1).forEach(it => { const r = it.getBoundingClientRect(); it.style.setProperty('--dx', (tr.left - r.left) + 'px'); it.classList.add('suck'); });
-    setTimeout(() => { dockItems.forEach(it => it.classList.remove('suck')); toast('Black Hole emptied', 'Everything came back as Hawking radiation. Physics!'); }, 1500);
+    setTimeout(() => { dockItems.forEach(it => it.classList.remove('suck')); toast('Crevasse emptied', 'Everything got hauled back up on a rope.'); }, 1500);
     award('trash');
   }, true]]));
 
 /* =========================================================
-   effects: warp, hawking, comets, idle astronaut
+   effects: avalanche, summit push, shooting stars, idle yeti
    ========================================================= */
 const fx = $('#fx');
 function warp() {
   award('konami');
   if (MT) MT.st.boost = 1;
+  Snow.burst(2.2);
   const x = fx.getContext('2d'), w = fx.width = innerWidth, h = fx.height = innerHeight;
-  const stars = Array.from({ length: 260 }, () => ({ a: Math.random() * Math.PI * 2, r: Math.random() * 40, v: 200 + Math.random() * 900 }));
-  const t0 = performance.now(), dur = reduce ? 900 : 2200;
+  const flakes = Array.from({ length: 320 }, () => ({ x: Math.random() * w * 1.4 - w * .4, y: Math.random() * h, v: 600 + Math.random() * 1400, l: 20 + Math.random() * 70 }));
+  const t0 = performance.now(), dur = reduce ? 900 : 2400;
   (function step(now) {
     const k = (now - t0) / dur;
     x.clearRect(0, 0, w, h);
     if (k >= 1) return;
     const fade = Math.sin(k * Math.PI);
-    x.lineCap = 'round';
-    for (const s of stars) {
-      const r0 = s.r + s.v * k * k * 2.2, r1 = r0 + 20 + s.v * k * .5;
-      x.strokeStyle = `rgba(229,229,229,${(fade * .9).toFixed(2)})`; x.lineWidth = 1.5;
-      x.beginPath(); x.moveTo(w / 2 + Math.cos(s.a) * r0, h / 2 + Math.sin(s.a) * r0); x.lineTo(w / 2 + Math.cos(s.a) * r1, h / 2 + Math.sin(s.a) * r1); x.stroke();
+    x.fillStyle = `rgba(255,255,255,${(fade * .18).toFixed(3)})`; x.fillRect(0, 0, w, h);
+    x.lineCap = 'round'; x.lineWidth = 2;
+    x.strokeStyle = `rgba(255,255,255,${(fade * .85).toFixed(2)})`;
+    x.beginPath();
+    for (const f of flakes) {
+      const px = f.x + f.v * k * 1.2, py = f.y + f.v * k * .35;
+      x.moveTo(px, py); x.lineTo(px - f.l, py - f.l * .3);
     }
+    x.stroke();
     requestAnimationFrame(step);
   })(t0);
-  toast('Warp drive engaged', 'Ludicrous speed achieved. Please keep your arms inside the browser.');
+  toast('Avalanche!', 'Hold on to your ice axe. It will pass.');
 }
-function doHawking() {
-  award('hawking');
-  if (MT && introVisible()) MT.hawking();
+function doSummit() {
+  award('summit');
+  if (MT && introVisible()) MT.st.pulse = 1.5;
   document.body.classList.add('glow'); setTimeout(() => document.body.classList.remove('glow'), 1800);
-  toast('Hawking radiation detected', 'Black holes slowly evaporate. This one just lost a little weight.');
+  toast('Summit push', 'Leave before dawn, turn around by two. That is the rule up here.');
+}
+function doMori() {
+  award('mori');
+  Snow.burst(1);
+  toast('Mori', 'Climbing alone, as always.');
 }
 function comet() {
   if (document.hidden || (introVisible() && !bhOnly)) return;
   const c = document.createElement('div'); c.className = 'comet';
   c.style.left = (55 + Math.random() * 45) + 'vw'; c.style.top = (6 + Math.random() * 40) + 'vh';
   c.title = 'catch it!';
-  c.addEventListener('click', () => { c.remove(); award('comet') ? null : toast('Comet caught', 'Make a wish.'); });
+  c.addEventListener('click', () => { c.remove(); award('comet') ? null : toast('Star caught', 'Make a wish.'); });
   document.body.append(c);
   setTimeout(() => c.remove(), 1700);
 }
@@ -1165,9 +1183,9 @@ function resetIdle() {
   clearTimeout(idleT);
   idleT = setTimeout(() => {
     if (document.hidden || $('.astro')) return;
-    const a = document.createElement('div'); a.className = 'astro'; a.title = 'Houston?';
-    a.innerHTML = '<svg viewBox="0 0 100 120"><rect x="28" y="54" width="44" height="46" rx="14" fill="#f1f1f1"/><rect x="18" y="58" width="14" height="34" rx="7" fill="#e5e5e5"/><rect x="68" y="58" width="14" height="34" rx="7" fill="#e5e5e5"/><rect x="34" y="96" width="13" height="20" rx="6" fill="#e5e5e5"/><rect x="53" y="96" width="13" height="20" rx="6" fill="#e5e5e5"/><circle cx="50" cy="36" r="26" fill="#f7f7f7"/><rect x="32" y="24" width="36" height="24" rx="12" fill="#2e2e2e"/><rect x="38" y="28" width="12" height="6" rx="3" fill="#d0d0d0" opacity=".8"/><rect x="40" y="66" width="20" height="12" rx="3" fill="#b4b4b4"/></svg>';
-    a.addEventListener('click', () => { a.remove(); award('idle'); toast('Astronaut rescued', 'Houston, we found someone.'); });
+    const a = document.createElement('div'); a.className = 'astro'; a.title = 'yeti?';
+    a.innerHTML = '<svg viewBox="0 0 100 120"><ellipse cx="50" cy="72" rx="32" ry="38" fill="#f3f3f3"/><circle cx="50" cy="34" r="20" fill="#f3f3f3"/><ellipse cx="50" cy="38" rx="12" ry="10" fill="#cfcfcf"/><circle cx="45" cy="35" r="2.4" fill="#111"/><circle cx="55" cy="35" r="2.4" fill="#111"/><path d="M45 42q5 4 10 0" stroke="#111" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="18" cy="72" rx="9" ry="20" fill="#e6e6e6" transform="rotate(14 18 72)"/><ellipse cx="82" cy="72" rx="9" ry="20" fill="#e6e6e6" transform="rotate(-14 82 72)"/><ellipse cx="38" cy="110" rx="10" ry="7" fill="#dcdcdc"/><ellipse cx="62" cy="110" rx="10" ry="7" fill="#dcdcdc"/></svg>';
+    a.addEventListener('click', () => { a.remove(); award('idle'); toast('Yeti sighting', 'Nobody at base camp is going to believe this.'); });
     document.body.append(a); setTimeout(() => a.remove(), 16500);
   }, 45000);
 }
@@ -1187,13 +1205,14 @@ addEventListener('keydown', e => {
   if (e.key === '?') { showEggs(); return; }
   if (e.key.length === 1) {
     typed = (typed + e.key.toLowerCase()).slice(-12);
-    if (typed.endsWith('hawking')) doHawking();
+    if (typed.endsWith('summit')) doSummit();
+    if (typed.endsWith('mori')) doMori();
     if (typed.endsWith('42') && award('answer')) toast('42', 'The answer to life, the universe and everything.');
   }
   if (e.key === 'Escape') umenu.classList.remove('open');
 });
 
-console.log('%c   *    .  ✦   .\n  .   ●   misty  .\n    ✦   .     *\n%cHouston, we have a developer. Try pressing ? on the page.', 'color:#d0d0d0;font:14px monospace', 'color:#d0d0d0;font:13px sans-serif');
+console.log('%c      /\\\n     /  \\  /\\\n    / misty\\/  \\\n%cBase camp, we have a developer. Try pressing ? on the page.', 'color:#e6e6e6;font:14px monospace', 'color:#bdbdbd;font:13px sans-serif');
 /* =========================================================
    markets preview
    ========================================================= */
