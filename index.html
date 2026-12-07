@@ -1282,7 +1282,7 @@ function run(raw) {
   const cmd = raw.trim().toLowerCase();
   if (!cmd) return;
   out('% ' + raw, 'c');
-  if (cmd.startsWith('sudo')) { award('sudo'); out('mist is not in the sudoers file. This incident will be reported to Houston.'); return; }
+  if (cmd.startsWith('sudo')) { award('sudo'); out('misty is not in the sudoers file. This incident will be reported to Houston.'); return; }
   if (cmd.startsWith('ping')) {
     const target = cmd.split(/\s+/)[1] || '';
     if (PINGS[target]) { award('ping'); out(`PING ${target}: light travel time ${PINGS[target]}.`); }
