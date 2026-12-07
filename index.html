@@ -9,15 +9,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /*
-  VOICE   playful, space-nerd, confident
-  IDEA    a desktop that lives inside a black hole
-  PICTURE WebGL particle black hole you scroll into; grain panels after the horizon
-  COLOUR  inky navy-black, soft white ink, pastel lilac used sparingly
+  VOICE   quiet, cold, confident
+  IDEA    a desktop left at the top of a mountain
+  PICTURE The Climber: WebGL depth parallax, live snowstorm, manga panels behind every window
+  COLOUR  black, paper white, screentone greys
   TYPE    Inter (system SF on Apple) for UI, Martian Mono for the terminal
 */
 :root{
-  --bg:#0c0c0c; --ink:#ebebeb; --dim:rgba(235,235,235,.64); --faint:rgba(235,235,235,.4);
-  --violet:#c3c3c3; --purple:#989898; --pink:#dedede; --line:rgba(235,235,235,.11);
+  --bg:#0a0a0a; --ink:#ebebeb; --dim:rgba(235,235,235,.64); --faint:rgba(235,235,235,.4);
+  --violet:#e6e6e6; --purple:#5a5a5a; --pink:#ffffff; --line:rgba(235,235,235,.11);
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif;
   --mono:"Martian Mono",ui-monospace,Menlo,monospace;
@@ -32,13 +32,18 @@ button{font:inherit;color:inherit}
 
 /* ---------- glass ---------- */
 .glass{
-  background:var(--grain),linear-gradient(180deg,rgba(19,19,19,.95),rgba(10,10,10,.97));
+  background:var(--grain),linear-gradient(180deg,rgba(18,18,18,.84),rgba(8,8,8,.9));
+  -webkit-backdrop-filter:blur(10px) saturate(0);backdrop-filter:blur(10px) saturate(0);
   border:1px solid var(--line);
   box-shadow:0 30px 80px rgba(0,0,0,.6);
 }
 
-/* ---------- static sky behind the content ---------- */
-#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+/* ---------- manga panels behind the content ---------- */
+.backdrop{position:fixed;inset:-30px;z-index:0;pointer-events:none;will-change:transform}
+.bd{position:absolute;inset:0;background:center 30%/cover no-repeat;opacity:0;transition:opacity 1.2s ease;filter:grayscale(1) contrast(1.05)}
+.bd.on{opacity:1}
+.backdrop::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(10,10,10,.55),rgba(10,10,10,.88) 75%),var(--grain)}
+#snow2{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}
 
 /* ---------- menu bar ---------- */
 .menubar{position:fixed;top:0;left:0;right:0;height:30px;z-index:60;display:flex;align-items:center;gap:4px;padding:0 10px;
@@ -64,10 +69,10 @@ button{font:inherit;color:inherit}
 .intro.done{display:none}
 html.locked,html.locked body{overflow:hidden}
 .stick{position:absolute;inset:0;overflow:hidden;background:#040404}
-#bh,#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
-#scene{pointer-events:none}
-.nogl .stick{background:radial-gradient(circle at 50% 50%,#000000 0 11%,#e5e5e5 11.6%,#7a7a7a 13%,#3c3c3c 22%,#151515 45%,#040404 70%)}
-.hero{position:absolute;top:0;bottom:0;left:clamp(24px,6vw,110px);width:min(42vw,600px);display:flex;flex-direction:column;justify-content:center;pointer-events:none;will-change:transform,opacity,filter}
+#mt,#snow{position:absolute;inset:0;width:100%;height:100%;display:block}
+#snow{pointer-events:none}
+.nogl .stick{background:#000 url(img/climber.webp) 70% 50%/cover}
+.hero{position:absolute;top:clamp(70px,12vh,150px);left:clamp(24px,6vw,110px);width:min(48vw,640px);display:flex;flex-direction:column;justify-content:flex-start;pointer-events:none;will-change:transform,opacity,filter}
 .hero-in{position:relative;isolation:isolate}
 .hero-in::before{content:"";position:absolute;z-index:-1;inset:-40% -45% -40% -30%;background:radial-gradient(closest-side,rgba(4,4,4,.82),rgba(4,4,4,.5) 55%,transparent);pointer-events:none}
 .hero h1{margin:0;font-size:clamp(64px,9vw,140px);font-weight:800;letter-spacing:-.05em;line-height:.95;
@@ -84,7 +89,7 @@ html.locked,html.locked body{overflow:hidden}
 @keyframes bob{50%{transform:translateY(-6px) rotate(225deg)}}
 .hud{position:absolute;left:20px;bottom:96px;padding:12px 14px;border-radius:14px;font:12px/1.7 var(--mono);color:var(--dim);min-width:230px}
 .hud b{float:right;color:var(--ink);font-weight:500;margin-left:16px;font-variant-numeric:tabular-nums}
-.flash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle,#ffffff 0,#e5e5e5 20%,#7a7a7a 55%,transparent 80%)}
+.flash{position:absolute;inset:0;pointer-events:none;opacity:0;background:#fff}
 
 /* ---------- content ---------- */
 main{position:relative;z-index:2;max-width:1160px;margin:0 auto;padding:72px max(4vw,16px) 160px;display:grid;gap:56px}
@@ -99,9 +104,9 @@ main{position:relative;z-index:2;max-width:1160px;margin:0 auto;padding:72px max
 .wbody{padding:clamp(22px,4vw,44px)}
 .win.min .wbody{display:none}
 .win.max{margin-inline:calc(-1 * max(4vw,16px) + 8px)}
-.win.sucked{animation:spaghetti 1.1s cubic-bezier(.6,0,.9,.4) forwards;pointer-events:none}
+.win.sucked{animation:blown 1.1s cubic-bezier(.6,0,.9,.4) forwards;pointer-events:none}
 .win.back{animation:spitback .8s cubic-bezier(.2,1.4,.4,1)}
-@keyframes spaghetti{40%{transform:translateY(8vh) scale(.6,1.25) rotate(10deg);opacity:.9}100%{transform:translateY(55vh) scale(.02,2.6) rotate(70deg);opacity:0}}
+@keyframes blown{30%{transform:translateX(-2vw) rotate(-2deg)}100%{transform:translateX(110vw) translateY(-12vh) rotate(24deg);opacity:0}}
 @keyframes spitback{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
 h2{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.03em;margin:0 0 10px;text-wrap:balance}
 .lead{color:var(--dim);max-width:62ch;margin:0}
@@ -200,7 +205,7 @@ footer{position:relative;z-index:2;text-align:center;color:var(--faint);font-siz
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#959595,#d0d0d0)}
 #fx{position:fixed;inset:0;z-index:85;pointer-events:none;width:100%;height:100%}
 .comet{position:fixed;z-index:4;width:150px;height:40px;cursor:pointer;animation:fly 1.6s linear forwards}
-html.bh-only .menubar,html.bh-only .dock,html.bh-only #inside,html.bh-only footer,html.bh-only .hero,html.bh-only .hud,html.bh-only .hint,html.bh-only .flash{display:none!important}
+html.bh-only .menubar,html.bh-only .dock,html.bh-only #inside,html.bh-only footer,html.bh-only .hero,html.bh-only .hud,html.bh-only .hint,html.bh-only .flash,html.bh-only .backdrop,html.bh-only #snow2{display:none!important}
 html.bh-only .comet{z-index:45}
 .bh-exit{position:fixed;top:16px;left:16px;z-index:70;display:none;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;transition:opacity .4s}
 html.bh-only .bh-exit{display:inline-flex}
@@ -208,8 +213,10 @@ html.bh-only .bh-exit{display:inline-flex}
 html.bh-only.idle,html.bh-only.idle .stick{cursor:none}
 .comet::before{content:"";position:absolute;right:0;top:50%;width:150px;height:2px;transform:translateY(-50%);background:linear-gradient(90deg,transparent,#d0d0d0 70%,#ffffff);border-radius:2px;filter:drop-shadow(0 0 6px #d0d0d0)}
 @keyframes fly{from{transform:translate(0,0) rotate(18deg);opacity:0}10%{opacity:1}to{transform:translate(-70vw,24vw) rotate(18deg);opacity:0}}
-.astro{position:fixed;z-index:84;left:-140px;top:30vh;width:110px;cursor:pointer;animation:drift 16s linear forwards}
-@keyframes drift{to{transform:translate(calc(100vw + 280px),18vh) rotate(380deg)}}
+.astro{position:fixed;z-index:84;left:-140px;bottom:70px;width:96px;cursor:pointer;animation:drift 18s linear forwards}
+.astro svg{animation:waddle .5s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(calc(100vw + 280px))}}
+@keyframes waddle{to{transform:translateY(-4px) rotate(3deg)}}
 body.glow main{filter:drop-shadow(0 0 40px rgba(208,208,208,.5))}
 
 @media (max-width:899px), (max-aspect-ratio:1/1){
