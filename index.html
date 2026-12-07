@@ -585,11 +585,11 @@ const EGGS = [
   ['dyson', 'Type III civilization', 'only 1 in 20 visits get visitors'],
 ];
 let found = {};
-try { found = JSON.parse(localStorage.getItem('mist-eggs') || '{}') || {}; } catch (e) { found = {}; }
+try { found = JSON.parse(localStorage.getItem('misty-eggs') || '{}') || {}; } catch (e) { found = {}; }
 function award(id) {
   if (found[id]) return false;
   found[id] = 1;
-  try { localStorage.setItem('mist-eggs', JSON.stringify(found)); } catch (e) {}
+  try { localStorage.setItem('misty-eggs', JSON.stringify(found)); } catch (e) {}
   const egg = EGGS.find(e => e[0] === id);
   const n = Object.keys(found).length;
   toast(`Easter egg found: ${egg[1]}`, `${n} of ${EGGS.length} discovered.`);
