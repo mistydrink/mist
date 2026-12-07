@@ -247,19 +247,20 @@ body.glow main{filter:drop-shadow(0 0 40px rgba(208,208,208,.5))}
 </style>
 </head>
 <body>
-<canvas id="sky" aria-hidden="true"></canvas>
+<div class="backdrop" id="backdrop" aria-hidden="true"><div class="bd" data-k="welcome" style="background-image:url(img/stargazer.webp)"></div><div class="bd" data-k="projects" style="background-image:url(img/ridge.webp)"></div><div class="bd" data-k="experience" style="background-image:url(img/storm.webp)"></div><div class="bd" data-k="stack" style="background-image:url(img/dream.webp)"></div><div class="bd" data-k="contact" style="background-image:url(img/wings.webp)"></div></div>
+<canvas id="snow2" aria-hidden="true"></canvas>
 
 <!-- ============ menu bar ============ -->
 <header class="menubar" id="top">
-  <button class="mb-btn mb-logo" id="logo" aria-label="Universe menu" aria-expanded="false">
-    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d0d0d0"/><stop offset="1" stop-color="#959595"/></linearGradient></defs><circle cx="12" cy="12" r="6.2" fill="url(#lg)"/><ellipse cx="12" cy="12" rx="11" ry="3.6" fill="none" stroke="#e5e5e5" stroke-width="1.6" transform="rotate(-24 12 12)"/></svg>
+  <button class="mb-btn mb-logo" id="logo" aria-label="Mountain menu" aria-expanded="false">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 20.5 9 7l3.6 6.2 2.2-3.2 7.7 10.5z" fill="currentColor"/><path d="M9 7l2.3 4-1.4 1-1-1-1.3 1.2-.9-.8z" fill="#0a0a0a"/></svg>
   </button>
   <div class="menu glass" id="umenu" role="menu">
-    <button data-act="about" role="menuitem">About This Universe</button>
+    <button data-act="about" role="menuitem">About This Mountain</button>
     <button data-act="eggs" role="menuitem">Easter Eggs… <kbd>?</kbd></button>
-    <button data-act="bhonly" role="menuitem">Just the Black Hole</button>
+    <button data-act="bhonly" role="menuitem">Just the Mountain</button>
     <hr>
-    <button data-act="bigbang" role="menuitem">Restart the Big Bang</button>
+    <button data-act="bigbang" role="menuitem">Restart the Climb</button>
   </div>
   <a class="mb-btn mb-name" href="#welcome">misty</a>
   <a class="mb-btn mb-link" href="#projects">Projects</a>
@@ -270,18 +271,18 @@ body.glow main{filter:drop-shadow(0 0 40px rgba(208,208,208,.5))}
     <a class="mb-btn mb-ico" href="https://github.com/mistydrink" target="_blank" rel="noopener" aria-label="GitHub">
       <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
-    <span class="mb-btn mb-ico mb-wifi" title="signal from the event horizon" aria-hidden="true">
+    <span class="mb-btn mb-ico mb-wifi" title="signal from base camp" aria-hidden="true">
       <svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 5a9.5 9.5 0 0 1 13 0M4 7.6a6 6 0 0 1 8 0M6.4 10.1a2.6 2.6 0 0 1 3.2 0"/><circle cx="8" cy="12.4" r=".9" fill="currentColor"/></svg>
     </span>
     <button class="mb-btn" id="clock" title="click me">--:--</button>
   </div>
 </header>
 
-<!-- ============ intro: fall into the black hole ============ -->
+<!-- ============ intro: climb into the storm ============ -->
 <section class="intro" id="intro" aria-label="Intro">
   <div class="stick" id="stick">
-    <canvas id="bh" aria-hidden="true"></canvas>
-    <canvas id="scene" aria-hidden="true"></canvas>
+    <canvas id="mt" aria-hidden="true"></canvas>
+    <canvas id="snow" aria-hidden="true"></canvas>
     <div class="hero" id="hero">
       <div class="hero-in">
         <h1>misty</h1>
@@ -289,11 +290,11 @@ body.glow main{filter:drop-shadow(0 0 40px rgba(208,208,208,.5))}
       </div>
     </div>
     <div class="hud glass" id="hud" aria-hidden="true">
-      <div>distance <b id="h-d">9.50 rₛ</b></div>
-      <div>time dilation <b id="h-t">1.06×</b></div>
-      <div>status <b id="h-s">stable orbit</b></div>
+      <div>altitude <b id="h-d">5,364 m</b></div>
+      <div>temperature <b id="h-t">-12 °C</b></div>
+      <div>status <b id="h-s">base camp</b></div>
     </div>
-    <button class="hint" id="hint" type="button"><i></i><span id="hint-t">scroll forward to fall in</span><small>or click here</small></button>
+    <button class="hint" id="hint" type="button"><i></i><span id="hint-t">scroll forward to climb</span><small>or click here</small></button>
     <div class="flash" id="flash"></div>
   </div>
 </section>
