@@ -80,15 +80,6 @@ html.locked,html.locked body{overflow:hidden}
 .hero .roles{margin:20px 0 0;display:grid;gap:8px;font-size:clamp(16px,1.6vw,20px);font-weight:500;color:var(--ink);text-shadow:0 2px 12px #000000}
 .hero .roles span{display:flex;align-items:center;gap:10px}
 .hero .roles span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink);flex:none}
-.hint{position:absolute;left:50%;bottom:104px;transform:translateX(-50%);font-size:clamp(18px,2.2vw,24px);font-weight:600;letter-spacing:-.01em;color:var(--ink);text-shadow:none;text-align:center;white-space:nowrap;background:none;border:0;padding:8px 14px;cursor:pointer;font-family:inherit;border-radius:12px;padding:16px 26px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:var(--grain),rgba(10,10,10,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.hint:hover{color:#ffffff}
-.hint.nudge{animation:nudge .5s}
-@keyframes nudge{30%{transform:translate(-50%,-10px)}60%{transform:translate(-50%,3px)}}
-.hint i{display:block;width:16px;height:16px;margin:0 auto 12px;border-right:3px solid var(--violet);border-bottom:3px solid var(--violet);transform:rotate(225deg);animation:bob 1.6s infinite}
-.hint small{display:block;margin-top:8px;font-size:13px;font-weight:500;color:var(--dim);text-shadow:none}
-@keyframes bob{50%{transform:translateY(-6px) rotate(225deg)}}
-.hud{position:absolute;left:20px;bottom:96px;padding:12px 14px;border-radius:14px;font:12px/1.7 var(--mono);color:var(--dim);min-width:230px}
-.hud b{float:right;color:var(--ink);font-weight:500;margin-left:16px;font-variant-numeric:tabular-nums}
 .flash{position:absolute;inset:0;pointer-events:none;opacity:0;background:#fff}
 
 /* ---------- content ---------- */
@@ -205,7 +196,7 @@ footer{position:relative;z-index:2;text-align:center;color:var(--faint);font-siz
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#959595,#d0d0d0)}
 #fx{position:fixed;inset:0;z-index:85;pointer-events:none;width:100%;height:100%}
 .comet{position:fixed;z-index:4;width:150px;height:40px;cursor:pointer;animation:fly 1.6s linear forwards}
-html.bh-only .menubar,html.bh-only .dock,html.bh-only #inside,html.bh-only footer,html.bh-only .hero,html.bh-only .hud,html.bh-only .hint,html.bh-only .flash,html.bh-only .backdrop,html.bh-only #snow2{display:none!important}
+html.bh-only .menubar,html.bh-only .dock,html.bh-only #inside,html.bh-only footer,html.bh-only .hero,html.bh-only .flash,html.bh-only .backdrop,html.bh-only #snow2{display:none!important}
 html.bh-only .comet{z-index:45}
 .bh-exit{position:fixed;top:16px;left:16px;z-index:70;display:none;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;transition:opacity .4s}
 html.bh-only .bh-exit{display:inline-flex}
@@ -233,16 +224,12 @@ body.glow main{filter:drop-shadow(0 0 40px rgba(208,208,208,.5))}
   .mb-link,.mb-wifi{display:none}
   .card{flex-direction:column;align-items:flex-start;padding:26px 22px}
   .apps{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .hud{left:12px;right:12px;bottom:84px;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px 10px;font-size:11px;line-height:1.4;text-align:center}
-  .hud b{float:none;display:block;margin:2px 0 0}
-  .hint{bottom:150px}
   .dock{gap:3px;padding:6px}
   .dock a,.dock button{width:calc(40px * var(--s));height:calc(40px * var(--s))}
   .dock .sep{margin:3px 1px}
 }
 @media (prefers-reduced-motion:reduce){
   .reveal{transform:none;transition:opacity .4s}
-  .hint i{animation:none}
 }
 </style>
 </head>
@@ -252,15 +239,14 @@ body.glow main{filter:drop-shadow(0 0 40px rgba(208,208,208,.5))}
 
 <!-- ============ menu bar ============ -->
 <header class="menubar" id="top">
-  <button class="mb-btn mb-logo" id="logo" aria-label="Mountain menu" aria-expanded="false">
+  <button class="mb-btn mb-logo" id="logo" aria-label="Menu" aria-expanded="false">
     <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 20.5 9 7l3.6 6.2 2.2-3.2 7.7 10.5z" fill="currentColor"/><path d="M9 7l2.3 4-1.4 1-1-1-1.3 1.2-.9-.8z" fill="#0a0a0a"/></svg>
   </button>
   <div class="menu glass" id="umenu" role="menu">
-    <button data-act="about" role="menuitem">About This Mountain</button>
     <button data-act="eggs" role="menuitem">Easter Eggs… <kbd>?</kbd></button>
-    <button data-act="bhonly" role="menuitem">Just the Mountain</button>
+    <button data-act="bhonly" role="menuitem">Hero only</button>
     <hr>
-    <button data-act="bigbang" role="menuitem">Restart the Climb</button>
+    <button data-act="bigbang" role="menuitem">Restart intro</button>
   </div>
   <a class="mb-btn mb-name" href="#welcome">misty</a>
   <a class="mb-btn mb-link" href="#projects">Projects</a>
@@ -271,10 +257,10 @@ body.glow main{filter:drop-shadow(0 0 40px rgba(208,208,208,.5))}
     <a class="mb-btn mb-ico" href="https://github.com/mistydrink" target="_blank" rel="noopener" aria-label="GitHub">
       <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
-    <span class="mb-btn mb-ico mb-wifi" title="signal from base camp" aria-hidden="true">
+    <span class="mb-btn mb-ico mb-wifi" aria-hidden="true">
       <svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 5a9.5 9.5 0 0 1 13 0M4 7.6a6 6 0 0 1 8 0M6.4 10.1a2.6 2.6 0 0 1 3.2 0"/><circle cx="8" cy="12.4" r=".9" fill="currentColor"/></svg>
     </span>
-    <button class="mb-btn" id="clock" title="click me">--:--</button>
+    <button class="mb-btn" id="clock">--:--</button>
   </div>
 </header>
 
@@ -289,12 +275,6 @@ body.glow main{filter:drop-shadow(0 0 40px rgba(208,208,208,.5))}
         <p class="roles"><span>web developer</span><span>game developer</span><span>fintech developer</span></p>
       </div>
     </div>
-    <div class="hud glass" id="hud" aria-hidden="true">
-      <div>altitude <b id="h-d">5,364 m</b></div>
-      <div>temperature <b id="h-t">-12 °C</b></div>
-      <div>status <b id="h-s">base camp</b></div>
-    </div>
-    <button class="hint" id="hint" type="button"><i></i><span id="hint-t">scroll forward to climb</span><small>or click here</small></button>
     <div class="flash" id="flash"></div>
   </div>
 </section>
@@ -305,13 +285,12 @@ body.glow main{filter:drop-shadow(0 0 40px rgba(208,208,208,.5))}
   <article class="win glass reveal" id="welcome" data-bg="welcome">
     <div class="titlebar"><div class="lights"><button class="l r" aria-label="Close window">×</button><button class="l y" aria-label="Minimise window">−</button><button class="l g" aria-label="Zoom window">+</button></div></div>
     <div class="wbody">
-      <h2>Welcome to the <span class="grad">summit</span>.</h2>
-      <p class="lead">You climbed through the storm to get here. I'm misty: I build websites and web apps, make games and Minecraft mods, and work as a fintech developer. Everything on this page, including the snowstorm you climbed through, runs live in your browser.</p>
+      <h2>Hi, I'm misty.</h2>
+      <p class="lead">I build websites and web apps, make games and Minecraft mods, and work as a fintech developer.</p>
       <div class="btns">
         <a class="btn pri" href="#projects">See my projects</a>
         <a class="btn" href="https://github.com/mistydrink" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
-      <p class="small">psst: this mountain is full of easter eggs. Press <kbd class="k">?</kbd> to see how many you've found.</p>
     </div>
   </article>
 
@@ -319,7 +298,6 @@ body.glow main{filter:drop-shadow(0 0 40px rgba(208,208,208,.5))}
     <div class="titlebar"><div class="lights"><button class="l r" aria-label="Close window">×</button><button class="l y" aria-label="Minimise window">−</button><button class="l g" aria-label="Zoom window">+</button></div></div>
     <div class="wbody">
       <h2>Projects</h2>
-      <p class="lead" style="margin-bottom:30px">Things I've hauled up the mountain.</p>
       <div class="proj">
         <div class="mock"><img src="img/openreview.webp" width="1380" height="900" loading="lazy" decoding="async" alt="Open Review grading 10. Nxb5 as brilliant in the Opera Game, with accuracy scores and move grades"></div>
         <div>
@@ -452,12 +430,11 @@ body.glow main{filter:drop-shadow(0 0 40px rgba(208,208,208,.5))}
     <div class="titlebar"><div class="lights"><button class="l r" aria-label="Close window">×</button><button class="l y" aria-label="Minimise window">−</button><button class="l g" aria-label="Zoom window">+</button></div></div>
     <div class="wbody">
       <h2>Tech stack</h2>
-      <p class="lead">The languages I climb with. Click one to launch it.</p>
       <div class="apps" id="apps"></div>
       <div class="term">
         <div class="titlebar"><div class="lights"><span class="l r"></span><span class="l y"></span><span class="l g"></span></div></div>
         <div class="term-out" id="tout" aria-live="polite"></div>
-        <label class="term-line"><span>misty@basecamp ~ %</span><input id="tin" autocomplete="off" spellcheck="false" aria-label="Terminal input"></label>
+        <label class="term-line"><span>misty ~ %</span><input id="tin" autocomplete="off" spellcheck="false" aria-label="Terminal input"></label>
       </div>
     </div>
   </article>
@@ -466,10 +443,10 @@ body.glow main{filter:drop-shadow(0 0 40px rgba(208,208,208,.5))}
     <div class="titlebar"><div class="lights"><button class="l r" aria-label="Close window">×</button><button class="l y" aria-label="Minimise window">−</button><button class="l g" aria-label="Zoom window">+</button></div></div>
     <div class="wbody">
       <h2>Contact</h2>
-      <p class="lead" style="margin-bottom:24px">Got a project, a mod idea or a job? Send a message down the mountain.</p>
+      <p class="lead" style="margin-bottom:24px">Got a project, a mod idea or a job? Send me a message.</p>
       <form class="mail" id="mail">
         <label>To: <span class="to-chip">mistydrinkm@gmail.com</span></label>
-        <label for="m-sub">Subject: <input id="m-sub" name="subject" placeholder="Hello from base camp"></label>
+        <label for="m-sub">Subject: <input id="m-sub" name="subject" placeholder="Hello"></label>
         <textarea id="m-body" name="body" aria-label="Message" placeholder="Write your message…"></textarea>
       </form>
       <div class="btns">
@@ -482,7 +459,7 @@ body.glow main{filter:drop-shadow(0 0 40px rgba(208,208,208,.5))}
   </article>
 </main>
 
-<footer>© 2026 misty · built at altitude · no climbers were harmed</footer>
+<footer>© 2026 misty</footer>
 
 <!-- ============ dock ============ -->
 <nav class="dock glass" id="dock" aria-label="Dock"></nav>
@@ -538,20 +515,12 @@ function dialog(html, buttons) {
    easter egg tracker
    ========================================================= */
 const EGGS = [
-  ['konami', 'Avalanche', 'an old cheat code still works here'],
-  ['summit', 'Summit push', 'type where every climber is headed'],
-  ['flag', 'Plant the flag', 'poke the mountain in the menu bar a few times'],
-  ['nepal', 'Nepal time', 'check the clock'],
+  ['konami', 'Konami code', 'an old cheat code still works here'],
   ['blown', 'Gone with the wind', 'close a window'],
-  ['trash', 'Into the crevasse', 'the trash in the dock goes deep'],
+  ['trash', 'Empty trash', 'empty the trash in the dock'],
   ['comet', 'Shooting star', 'keep an eye on the sky'],
-  ['sudo', 'Base camp, we have a problem', 'ask the terminal for more power'],
-  ['ping', 'Radio check', 'ping a mountain'],
+  ['sudo', 'sudo', 'ask the terminal for more power'],
   ['answer', 'The answer', 'type the answer to everything'],
-  ['poke', "Don't push the climber", 'click the climber'],
-  ['escape', 'Down and up again', 'restart the climb after you reach the top'],
-  ['idle', 'Yeti sighting', 'go quiet for a while'],
-  ['mori', 'Lone climber', 'type the surname of a certain manga climber'],
 ];
 let found = {};
 try { found = JSON.parse(localStorage.getItem('misty-eggs') || '{}') || {}; } catch (e) { found = {}; }
@@ -562,7 +531,7 @@ function award(id) {
   const egg = EGGS.find(e => e[0] === id);
   const n = Object.keys(found).length;
   toast(`Easter egg found: ${egg[1]}`, `${n} of ${EGGS.length} discovered.`);
-  if (n === EGGS.length) setTimeout(() => toast('100% complete', 'You are now a certified mountaineer. Base camp is proud.'), 1200);
+  if (n === EGGS.length) setTimeout(() => toast('100% complete', 'All easter eggs found.'), 1200);
   return true;
 }
 function showEggs() {
@@ -692,10 +661,8 @@ const MT = (() => {
 /* =========================================================
    intro: roll the wheel forward to climb into the storm
    ========================================================= */
-const intro = $('#intro'), stick = $('#stick'), hero = $('#hero'), hint = $('#hint'), flash = $('#flash');
-const hD = $('#h-d'), hT = $('#h-t'), hS = $('#h-s');
+const intro = $('#intro'), stick = $('#stick'), hero = $('#hero'), flash = $('#flash');
 const touchUI = matchMedia('(pointer: coarse)').matches;
-if (touchUI) $('#hint-t').textContent = 'swipe down to climb';
 let reachedInside = false, introActive = true, pT = 0, pNow = 0, introRaf = 0, lastT = 0, autoFall = false;
 const introVisible = () => introActive;
 function render(p) {
@@ -704,15 +671,8 @@ function render(p) {
   hero.style.transform = `translate(${(-e * 60).toFixed(1)}px,${(-e * 140).toFixed(1)}px) scale(${(1 + e * .25).toFixed(3)})`;
   hero.style.opacity = clamp(1 - p * 1.8).toFixed(3);
   hero.style.filter = p > .01 ? `blur(${(p * 10).toFixed(1)}px)` : 'none';
-  hint.style.opacity = clamp(1 - p * 6).toFixed(3);
-  hint.style.pointerEvents = p > .1 ? 'none' : 'auto';
-  const alt = 5364 + Math.pow(p, 1.2) * 3485;
-  hD.textContent = Math.round(alt).toLocaleString('en-US') + ' m';
-  hT.textContent = Math.round(-12 - p * 30) + ' °C';
-  hS.textContent = p < .25 ? 'base camp' : p < .6 ? 'climbing' : p < .9 ? 'whiteout' : 'summit';
   flash.style.opacity = clamp((p - .86) / .1).toFixed(3);
   stick.style.opacity = (p < .96 ? 1 : clamp(1 - (p - .96) / .04)).toFixed(3);
-  $('#hud').style.opacity = clamp(1 - (p - .8) / .1).toFixed(3);
 }
 function tickIntro(now) {
   introRaf = 0;
@@ -729,7 +689,6 @@ function kick() { if (!introRaf) { lastT = performance.now(); introRaf = request
 function push(amount) {
   if (bhOnly) return;
   if (!introActive) return;
-  if (amount < 0 && pT <= 0) { hint.classList.remove('nudge'); void hint.offsetWidth; hint.classList.add('nudge'); return; }
   pT = clamp(pT + amount); kick();
 }
 function finishIntro() {
@@ -742,22 +701,18 @@ function finishIntro() {
 }
 function restartIntro(silent) {
   Scene.reset();
-  const escaped = reachedInside && !silent;
   introActive = true; autoFall = false; pT = pNow = 0;
   intro.classList.remove('done');
   document.documentElement.classList.add('locked');
   render(0);
   MT && MT.setRunning(!document.hidden);
-  if (escaped) award('escape') && toast('Back at base camp', 'Most people only climb it once.');
-}
-// wheel forward (away from you) = deltaY < 0 = climb; backward eases you back down
+  }
 addEventListener('wheel', e => {
   if (!introActive) return;
   e.preventDefault();
   const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
   push(-dy / 1400);
 }, { passive: false });
-// touch: dragging your finger down climbs (the same direction as rolling the wheel forward)
 let ty = null;
 addEventListener('touchstart', e => { if (introActive) ty = e.touches[0].clientY; }, { passive: true });
 addEventListener('touchmove', e => {
@@ -771,7 +726,6 @@ addEventListener('keydown', e => {
   if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); push(.09); }
   if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); push(-.09); }
 });
-hint.addEventListener('click', e => { e.stopPropagation(); autoFall = true; kick(); });
 // menu and dock links jump straight inside
 document.addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('a[href^="#"]');
@@ -805,7 +759,7 @@ function enterMountain() {
   document.documentElement.classList.add('bh-only');
   if (location.hash !== '#mountain') history.replaceState(null, '', '#mountain');
   bhWake();
-  toast('Just the Mountain', 'All the easter eggs are still out there. Press Esc to go back.');
+  toast('Hero only', 'Press Esc to go back.');
 }
 function exitMountain() {
   if (!bhOnly) return;
@@ -897,8 +851,7 @@ const Snow = (() => {
 })();
 const Scene = { reset() { Snow.swap(); } };
 
-// mouse parallax + pushing the climber
-let pokes = 0;
+// mouse parallax
 stick.addEventListener('mousemove', e => {
   if (!MT) return;
   MT.st.mx = e.clientX / innerWidth * 2 - 1; MT.st.my = e.clientY / innerHeight * 2 - 1;
@@ -907,14 +860,6 @@ stick.addEventListener('mouseleave', () => { if (MT) { MT.st.mx = 0; MT.st.my = 
 if (!touchUI && 'DeviceOrientationEvent' in window) addEventListener('deviceorientation', e => {
   if (!MT || e.gamma == null) return;
   MT.st.mx = clamp(e.gamma / 30, -1, 1); MT.st.my = clamp((e.beta - 45) / 30, -1, 1);
-});
-stick.addEventListener('click', e => {
-  if (!MT) return;
-  const r = stick.getBoundingClientRect(), [u, v] = MT.toImage(e.clientX - r.left, e.clientY - r.top);
-  if (u > .63 && u < .83 && v > .4 && v < .84) {
-    MT.st.pulse = 1; Snow.burst(.6);
-    if (++pokes === 3) award('poke') && toast('Please stop pushing the climber', 'He is trying very hard to concentrate.');
-  }
 });
 
 /* =========================================================
@@ -958,37 +903,19 @@ logo.addEventListener('click', e => {
   if (logoClicks.length >= 5) {
     logoClicks = []; umenu.classList.remove('open');
     logo.classList.add('spin'); setTimeout(() => logo.classList.remove('spin'), 700);
-    award('flag') && toast('Flag planted', 'Five clicks and you are on top.');
   }
 });
 document.addEventListener('click', () => { umenu.classList.remove('open'); logo.setAttribute('aria-expanded', false); });
 umenu.addEventListener('click', e => {
   const act = e.target.closest('button')?.dataset.act;
-  if (act === 'about') aboutMountain();
   if (act === 'eggs') showEggs();
   if (act === 'bhonly') enterMountain();
-  if (act === 'bigbang') { scrollTo(0, 0); restartIntro(); toast('Back to base camp', 'Rope up. The summit is still there.'); }
+  if (act === 'bigbang') { scrollTo(0, 0); restartIntro(); }
 });
-function aboutMountain() {
-  dialog(`<svg width="84" height="84" viewBox="0 0 84 84"><rect width="84" height="84" rx="20" fill="#161616"/><path d="M8 66 34 22l12 20 8-11 22 35z" fill="#ececec"/><path d="M34 22l7 11.6-4 3-3-2.8-3.6 3.4-3-2.4z" fill="#161616"/></svg>
-    <h3>The Mountain</h3><p style="margin:0;color:var(--dim);font-size:14px">Elevation 8,849 m</p>
-    <div class="meta"><div>Oxygen<b>a third of sea level</b></div><div>Route<b>solo, no bottled oxygen</b></div>
-    <div>Base camp<b>this page</b></div><div>Climbers here<b>you</b></div></div>`,
-    [['More Info…', () => toast('More info', 'Above 8,000 m is called the death zone: there is not enough oxygen to stay for long.')], ['OK', null, true]]);
-}
 const clock = $('#clock');
-let nepalMode = false;
-function nepalTime() {
-  return 'Kathmandu ' + new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kathmandu', hour: '2-digit', minute: '2-digit' }) + ' NPT';
-}
 function tick() {
-  clock.textContent = nepalMode ? nepalTime()
-    : new Date().toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+  clock.textContent = new Date().toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' });
 }
-clock.addEventListener('click', () => {
-  nepalMode = !nepalMode; tick();
-  if (nepalMode && award('nepal')) toast('Nepal time', 'Nepal runs 5 hours 45 minutes ahead of UTC, one of the few quarter hour time zones.');
-});
 tick(); setInterval(tick, 1000);
 
 /* =========================================================
@@ -1002,7 +929,7 @@ $$('.win').forEach(win => {
     award('blown');
     setTimeout(() => {
       win.classList.remove('sucked'); void win.offsetWidth; win.classList.add('back');
-      toast('Window recovered', 'A sherpa carried it back up.');
+      toast('Window recovered', 'It came back.');
     }, 2300);
   });
   y.addEventListener('click', () => win.classList.toggle('min'));
@@ -1014,18 +941,18 @@ $$('.win').forEach(win => {
    tech stack + terminal
    ========================================================= */
 const STACK = [
-  ['Rust', 'Rs', '#909090', '#424242', 'compiled. the borrow checker approved your route.'],
-  ['Java', 'Ja', '#828282', '#5c5c5c', 'JVM warmed up. Minecraft mods loading, no creepers on the ridge.'],
-  ['Go', 'Go', '#a1a1a1', '#646464', 'go version: Golang. 10,000 goroutines roped together.'],
-  ['TypeScript', 'TS', '#9a9a9a', '#525252', 'types check out. no undefined footholds on this wall.'],
-  ['JavaScript', 'JS', '#c5c5c5', '#5e5e5e', 'running in your browser right now. that snowstorm? JavaScript.'],
-  ['Lua', 'Lua', '#969696', '#292929', 'lua loaded. scripts are running inside the game world now.'],
-  ['HTML', 'HT', '#848484', '#636363', 'structure loaded. every page on this mountain starts here.'],
-  ['CSS', 'CSS', '#adadad', '#3e3e3e', 'styles applied. every panel you see? all CSS.'],
-  ['Swift', 'Sw', '#a5a5a5', '#727272', 'built for iPhone. tested at altitude.'],
-  ['Kotlin', 'Kt', '#b2b2b2', '#909090', 'android build ready. null safety, like a good belay.'],
-  ['C#', 'C#', '#b4b4b4', '#464646', 'compiled. .NET anchors set.'],
-  ['C++', 'C++', '#9a9a9a', '#424242', 'compiled with zero overhead. close to the metal, close to the summit.'],
+  ['Rust', 'Rs', '#909090', '#424242', 'cargo build: finished.'],
+  ['Java', 'Ja', '#828282', '#5c5c5c', 'JVM ready. Minecraft mods loading.'],
+  ['Go', 'Go', '#a1a1a1', '#646464', 'go build: done.'],
+  ['TypeScript', 'TS', '#9a9a9a', '#525252', 'tsc: no errors.'],
+  ['JavaScript', 'JS', '#c5c5c5', '#5e5e5e', 'running in this page right now.'],
+  ['Lua', 'Lua', '#969696', '#292929', 'lua loaded. scripts running in the game.'],
+  ['HTML', 'HT', '#848484', '#636363', 'document parsed.'],
+  ['CSS', 'CSS', '#adadad', '#3e3e3e', 'styles applied.'],
+  ['Swift', 'Sw', '#a5a5a5', '#727272', 'iOS build ready.'],
+  ['Kotlin', 'Kt', '#b2b2b2', '#909090', 'android build ready.'],
+  ['C#', 'C#', '#b4b4b4', '#464646', 'dotnet build: succeeded.'],
+  ['C++', 'C++', '#9a9a9a', '#424242', 'compiled.'],
 ];
 const PAL = ['background:var(--grain),linear-gradient(145deg,#9d9d9d,#515151);color:#0e0e0e', 'background:var(--grain),linear-gradient(145deg,#212121,#101010);color:#9d9d9d;box-shadow:inset 0 0 0 1px rgba(157,157,157,.35),0 10px 24px rgba(0,0,0,.45)', 'background:var(--grain),linear-gradient(145deg,#d9d9d9,#969696);color:#0e0e0e'];
 $('#apps').innerHTML = STACK.map(([n, ab, a, b], i) =>
@@ -1038,46 +965,30 @@ $$('.app').forEach(b => b.addEventListener('click', () => {
   out('% launch ' + n.toLowerCase(), 'c'); out(msg);
 }));
 const CMDS = {
-  help: () => 'commands: whoami  ls  stack  projects  contact  github  date  ping <peak>  climb  avalanche  summit  clear  exit',
-  whoami: () => 'misty: web developer, game developer, fintech developer. currently somewhere above the clouds.',
+  help: () => 'commands: whoami  ls  stack  projects  contact  github  date  clear',
+  whoami: () => 'misty: web developer, game developer, fintech developer.',
   ls: () => 'projects/  experience/  stack/  contact.txt  .secrets/',
-  'ls .secrets': () => 'ls: .secrets: permission denied (buried under the snow)',
+  'ls .secrets': () => 'ls: .secrets: permission denied',
   stack: () => STACK.map(s => s[0]).join(' · '),
   projects: () => 'open-review  →  https://mistydrink.github.io/open-review/',
   contact: () => 'mistydrinkm@gmail.com',
   'cat contact.txt': () => 'mistydrinkm@gmail.com',
   github: () => 'https://github.com/mistydrink',
-  date: () => new Date().toString() + '\n' + nepalTime(),
-  exit: () => 'there is no way down until the storm passes.',
+  date: () => new Date().toString(),
   clear: () => { tout.textContent = ''; return null; },
-  avalanche: () => { warp(); return 'triggering an avalanche…'; },
-  summit: () => { doSummit(); return 'making the summit push…'; },
-  mori: () => { doMori(); return null; },
   42: () => { award('answer'); return 'the answer to life, the universe and everything.'; },
-  climb: () => {
-    ['crampons on', 'rope tied in', 'ice axe ready'].forEach((m, i) => setTimeout(() => out(m), 500 * (i + 1)));
-    setTimeout(() => { out('climbing.'); doSummit(); }, 2000);
-    return 'gearing up…';
-  },
 };
-const PINGS = { everest: '8,849 m. no reply, the radio froze above 8,000 m', k2: '8,611 m. reply delayed by a storm', denali: '6,190 m. reply in 2 days, waiting on a weather window', basecamp: '5,364 m. instant reply, the tea is ready' };
 function run(raw) {
   const cmd = raw.trim().toLowerCase();
   if (!cmd) return;
   out('% ' + raw, 'c');
-  if (cmd.startsWith('sudo')) { award('sudo'); out('misty is not in the sudoers file. This incident will be reported to base camp.'); return; }
-  if (cmd.startsWith('ping')) {
-    const target = cmd.split(/\s+/)[1] || '';
-    if (PINGS[target]) { award('ping'); out(`PING ${target}: ${PINGS[target]}.`); }
-    else out('usage: ping everest | k2 | denali | basecamp');
-    return;
-  }
+  if (cmd.startsWith('sudo')) { award('sudo'); out('misty is not in the sudoers file. This incident will be reported.'); return; }
   const f = CMDS[cmd];
   const res = f ? f() : `zsh: command not found: ${cmd.split(' ')[0]}. try "help"`;
   if (res) out(res);
 }
 tin.addEventListener('keydown', e => { if (e.key === 'Enter') { run(tin.value); tin.value = ''; } e.stopPropagation(); });
-out('Last login: just now on ttys042 (base camp)');
+out('Last login: just now on ttys042');
 out('type "help" to see what this terminal can do.');
 
 /* =========================================================
@@ -1085,7 +996,7 @@ out('type "help" to see what this terminal can do.');
    ========================================================= */
 const EMAIL = 'mistydrinkm@gmail.com';
 $('#send').addEventListener('click', () => {
-  const sub = $('#m-sub').value.trim() || 'Hello from base camp';
+  const sub = $('#m-sub').value.trim() || 'Hello';
   const body = $('#m-body').value;
   location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;
   toast('Opening your mail app', `Your message is addressed to ${EMAIL}.`);
@@ -1110,7 +1021,7 @@ const DOCK = [
 const dock = $('#dock');
 dock.innerHTML = DOCK.map(([href, label, svg]) =>
   `<a href="${href}"${href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''} aria-label="${label}">${svg}<span class="tip">${label}</span></a>`).join('')
-  + `<span class="sep"></span><button id="trash" aria-label="Crevasse (Trash)"><svg viewBox="0 0 50 50"><defs><linearGradient id="trg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset="1" stop-color="#9a9a9a"/></linearGradient></defs><rect width="50" height="50" rx="12" fill="url(#trg)"/><path d="M27 6 22 17l7 7-8 9 5 6-3 7" fill="none" stroke="#111" stroke-width="4.5" stroke-linejoin="round"/></svg><span class="tip">Crevasse (Trash)</span></button>`;
+  + `<span class="sep"></span><button id="trash" aria-label="Trash"><svg viewBox="0 0 50 50"><defs><linearGradient id="trg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset="1" stop-color="#9a9a9a"/></linearGradient></defs><rect width="50" height="50" rx="12" fill="url(#trg)"/><path d="M27 6 22 17l7 7-8 9 5 6-3 7" fill="none" stroke="#111" stroke-width="4.5" stroke-linejoin="round"/></svg><span class="tip">Trash</span></button>`;
 const dockItems = $$('a,button', dock);
 if (!reduce) {
   dock.addEventListener('mousemove', e => dockItems.forEach(it => {
@@ -1120,11 +1031,11 @@ if (!reduce) {
   dock.addEventListener('mouseleave', () => dockItems.forEach(it => it.style.setProperty('--s', 1)));
 }
 $('#trash').addEventListener('click', () => dialog(
-  `<h3>Empty the Crevasse?</h3><p style="color:var(--dim);font-size:14px;margin:6px 0 0">Are you sure? Whatever falls into a crevasse usually stays there.</p>`,
+  `<h3>Empty the Trash?</h3>`,
   [['Cancel'], ['Empty', () => {
     const tr = $('#trash').getBoundingClientRect();
     dockItems.slice(0, -1).forEach(it => { const r = it.getBoundingClientRect(); it.style.setProperty('--dx', (tr.left - r.left) + 'px'); it.classList.add('suck'); });
-    setTimeout(() => { dockItems.forEach(it => it.classList.remove('suck')); toast('Crevasse emptied', 'Everything got hauled back up on a rope.'); }, 1500);
+    setTimeout(() => { dockItems.forEach(it => it.classList.remove('suck')); toast('Trash emptied', 'Everything came back.'); }, 1500);
     award('trash');
   }, true]]));
 
@@ -1155,42 +1066,18 @@ function warp() {
     x.stroke();
     requestAnimationFrame(step);
   })(t0);
-  toast('Avalanche!', 'Hold on to your ice axe. It will pass.');
-}
-function doSummit() {
-  award('summit');
-  if (MT && introVisible()) MT.st.pulse = 1.5;
-  document.body.classList.add('glow'); setTimeout(() => document.body.classList.remove('glow'), 1800);
-  toast('Summit push', 'Leave before dawn, turn around by two. That is the rule up here.');
-}
-function doMori() {
-  award('mori');
-  Snow.burst(1);
-  toast('Mori', 'Climbing alone, as always.');
+  toast('Konami code', 'Snow on.');
 }
 function comet() {
   if (document.hidden || (introVisible() && !bhOnly)) return;
   const c = document.createElement('div'); c.className = 'comet';
   c.style.left = (55 + Math.random() * 45) + 'vw'; c.style.top = (6 + Math.random() * 40) + 'vh';
-  c.title = 'catch it!';
+  
   c.addEventListener('click', () => { c.remove(); award('comet') ? null : toast('Star caught', 'Make a wish.'); });
   document.body.append(c);
   setTimeout(() => c.remove(), 1700);
 }
 if (!reduce) (function loop() { setTimeout(() => { comet(); loop(); }, 7000 + Math.random() * 8000); })();
-let idleT;
-function resetIdle() {
-  clearTimeout(idleT);
-  idleT = setTimeout(() => {
-    if (document.hidden || $('.astro')) return;
-    const a = document.createElement('div'); a.className = 'astro'; a.title = 'yeti?';
-    a.innerHTML = '<svg viewBox="0 0 100 120"><ellipse cx="50" cy="72" rx="32" ry="38" fill="#f3f3f3"/><circle cx="50" cy="34" r="20" fill="#f3f3f3"/><ellipse cx="50" cy="38" rx="12" ry="10" fill="#cfcfcf"/><circle cx="45" cy="35" r="2.4" fill="#111"/><circle cx="55" cy="35" r="2.4" fill="#111"/><path d="M45 42q5 4 10 0" stroke="#111" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="18" cy="72" rx="9" ry="20" fill="#e6e6e6" transform="rotate(14 18 72)"/><ellipse cx="82" cy="72" rx="9" ry="20" fill="#e6e6e6" transform="rotate(-14 82 72)"/><ellipse cx="38" cy="110" rx="10" ry="7" fill="#dcdcdc"/><ellipse cx="62" cy="110" rx="10" ry="7" fill="#dcdcdc"/></svg>';
-    a.addEventListener('click', () => { a.remove(); award('idle'); toast('Yeti sighting', 'Nobody at base camp is going to believe this.'); });
-    document.body.append(a); setTimeout(() => a.remove(), 16500);
-  }, 45000);
-}
-['mousemove', 'keydown', 'scroll', 'touchstart'].forEach(ev => addEventListener(ev, resetIdle, { passive: true }));
-resetIdle();
 
 /* =========================================================
    keyboard: konami, typed words, ?
@@ -1205,14 +1092,12 @@ addEventListener('keydown', e => {
   if (e.key === '?') { showEggs(); return; }
   if (e.key.length === 1) {
     typed = (typed + e.key.toLowerCase()).slice(-12);
-    if (typed.endsWith('summit')) doSummit();
-    if (typed.endsWith('mori')) doMori();
     if (typed.endsWith('42') && award('answer')) toast('42', 'The answer to life, the universe and everything.');
   }
   if (e.key === 'Escape') umenu.classList.remove('open');
 });
 
-console.log('%c      /\\\n     /  \\  /\\\n    / misty\\/  \\\n%cBase camp, we have a developer. Try pressing ? on the page.', 'color:#e6e6e6;font:14px monospace', 'color:#bdbdbd;font:13px sans-serif');
+console.log('misty · web, game and fintech developer');
 /* =========================================================
    markets preview
    ========================================================= */
