@@ -299,27 +299,27 @@ body.glow main{filter:drop-shadow(0 0 40px rgba(208,208,208,.5))}
   </div>
 </section>
 
-<!-- ============ inside ============ -->
+<!-- ============ summit ============ -->
 <main id="inside">
 
-  <article class="win glass reveal" id="welcome">
+  <article class="win glass reveal" id="welcome" data-bg="welcome">
     <div class="titlebar"><div class="lights"><button class="l r" aria-label="Close window">×</button><button class="l y" aria-label="Minimise window">−</button><button class="l g" aria-label="Zoom window">+</button></div></div>
     <div class="wbody">
-      <h2>Welcome to the <span class="grad">inside</span>.</h2>
-      <p class="lead">You just crossed the event horizon, so there's no going back (try it anyway). I'm misty: I build websites and web apps, make games and Minecraft mods, and work as a fintech developer. Everything on this page, including the black hole you fell through, runs live in your browser.</p>
+      <h2>Welcome to the <span class="grad">summit</span>.</h2>
+      <p class="lead">You climbed through the storm to get here. I'm misty: I build websites and web apps, make games and Minecraft mods, and work as a fintech developer. Everything on this page, including the snowstorm you climbed through, runs live in your browser.</p>
       <div class="btns">
         <a class="btn pri" href="#projects">See my projects</a>
         <a class="btn" href="https://github.com/mistydrink" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
-      <p class="small">psst: this universe is full of space easter eggs. Press <kbd class="k">?</kbd> to see how many you've found.</p>
+      <p class="small">psst: this mountain is full of easter eggs. Press <kbd class="k">?</kbd> to see how many you've found.</p>
     </div>
   </article>
 
-  <article class="win glass reveal" id="projects">
+  <article class="win glass reveal" id="projects" data-bg="projects">
     <div class="titlebar"><div class="lights"><button class="l r" aria-label="Close window">×</button><button class="l y" aria-label="Minimise window">−</button><button class="l g" aria-label="Zoom window">+</button></div></div>
     <div class="wbody">
       <h2>Projects</h2>
-      <p class="lead" style="margin-bottom:30px">Things I've launched into orbit.</p>
+      <p class="lead" style="margin-bottom:30px">Things I've hauled up the mountain.</p>
       <div class="proj">
         <div class="mock"><img src="img/openreview.webp" width="1380" height="900" loading="lazy" decoding="async" alt="Open Review grading 10. Nxb5 as brilliant in the Opera Game, with accuracy scores and move grades"></div>
         <div>
@@ -412,7 +412,7 @@ body.glow main{filter:drop-shadow(0 0 40px rgba(208,208,208,.5))}
     </div>
   </article>
 
-  <section id="experience" class="reveal">
+  <section id="experience" data-bg="experience" class="reveal">
     <div class="xp-head"><h2>My <span class="grad">Experience</span></h2></div>
     <div class="xp">
       <div class="card glass">
@@ -448,32 +448,32 @@ body.glow main{filter:drop-shadow(0 0 40px rgba(208,208,208,.5))}
     </div>
   </section>
 
-  <article class="win glass reveal" id="stack">
+  <article class="win glass reveal" id="stack" data-bg="stack">
     <div class="titlebar"><div class="lights"><button class="l r" aria-label="Close window">×</button><button class="l y" aria-label="Minimise window">−</button><button class="l g" aria-label="Zoom window">+</button></div></div>
     <div class="wbody">
       <h2>Tech stack</h2>
-      <p class="lead">The languages I fly with. Click one to launch it.</p>
+      <p class="lead">The languages I climb with. Click one to launch it.</p>
       <div class="apps" id="apps"></div>
       <div class="term">
         <div class="titlebar"><div class="lights"><span class="l r"></span><span class="l y"></span><span class="l g"></span></div></div>
         <div class="term-out" id="tout" aria-live="polite"></div>
-        <label class="term-line"><span>misty@orbit ~ %</span><input id="tin" autocomplete="off" spellcheck="false" aria-label="Terminal input"></label>
+        <label class="term-line"><span>misty@basecamp ~ %</span><input id="tin" autocomplete="off" spellcheck="false" aria-label="Terminal input"></label>
       </div>
     </div>
   </article>
 
-  <article class="win glass reveal" id="contact">
+  <article class="win glass reveal" id="contact" data-bg="contact">
     <div class="titlebar"><div class="lights"><button class="l r" aria-label="Close window">×</button><button class="l y" aria-label="Minimise window">−</button><button class="l g" aria-label="Zoom window">+</button></div></div>
     <div class="wbody">
       <h2>Contact</h2>
-      <p class="lead" style="margin-bottom:24px">Got a project, a mod idea or a job? Send a transmission.</p>
+      <p class="lead" style="margin-bottom:24px">Got a project, a mod idea or a job? Send a message down the mountain.</p>
       <form class="mail" id="mail">
         <label>To: <span class="to-chip">mistydrinkm@gmail.com</span></label>
-        <label for="m-sub">Subject: <input id="m-sub" name="subject" placeholder="Hello from Earth"></label>
+        <label for="m-sub">Subject: <input id="m-sub" name="subject" placeholder="Hello from base camp"></label>
         <textarea id="m-body" name="body" aria-label="Message" placeholder="Write your message…"></textarea>
       </form>
       <div class="btns">
-        <button class="btn pri" id="send" type="button">Send transmission</button>
+        <button class="btn pri" id="send" type="button">Send message</button>
         <button class="btn" id="copy" type="button">Copy email</button>
         <a class="btn" href="https://github.com/mistydrink" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
@@ -482,7 +482,7 @@ body.glow main{filter:drop-shadow(0 0 40px rgba(208,208,208,.5))}
   </article>
 </main>
 
-<footer>© 2026 misty · built in orbit · no stars were harmed</footer>
+<footer>© 2026 misty · built at altitude · no climbers were harmed</footer>
 
 <!-- ============ dock ============ -->
 <nav class="dock glass" id="dock" aria-label="Dock"></nav>
@@ -1253,7 +1253,7 @@ out('type "help" to see what this terminal can do.');
    ========================================================= */
 const EMAIL = 'mistydrinkm@gmail.com';
 $('#send').addEventListener('click', () => {
-  const sub = $('#m-sub').value.trim() || 'Hello from Earth';
+  const sub = $('#m-sub').value.trim() || 'Hello from base camp';
   const body = $('#m-body').value;
   location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;
   toast('Opening your mail app', `Your message is addressed to ${EMAIL}.`);
