@@ -26,6 +26,8 @@ img{display:block;max-width:100%}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
 .nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:clamp(12px,2.4vw,32px);padding:18px var(--pad);font-size:13px;font-weight:500;letter-spacing:.02em;mix-blend-mode:difference;color:#fff}
+.nav.solid{mix-blend-mode:normal;background:rgba(10,10,10,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{transition:background .3s ease}
 .nav a{text-decoration:none}
 .nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .nav .home{font-weight:800;font-size:15px;letter-spacing:-.02em;margin-right:auto}
@@ -655,6 +657,11 @@ console.log('misty · web, game and fintech developer');
   draw();
   fetch('data/markets.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (j && j.symbols) { st.data = j; draw(); } }).catch(() => {});
 }
+}
+{
+  const nav = $('.nav'), hero = $('#top');
+  const set = () => nav.classList.toggle('solid', hero.getBoundingClientRect().bottom < nav.offsetHeight + 8);
+  addEventListener('scroll', set, { passive: true }); addEventListener('resize', set); set();
 }
 </script>
 </body>
