@@ -657,11 +657,11 @@ console.log('misty · web, game and fintech developer');
   draw();
   fetch('data/markets.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (j && j.symbols) { st.data = j; draw(); } }).catch(() => {});
 }
-}
 {
   const nav = $('.nav'), hero = $('#top');
   const set = () => nav.classList.toggle('solid', hero.getBoundingClientRect().bottom < nav.offsetHeight + 8);
   addEventListener('scroll', set, { passive: true }); addEventListener('resize', set); set();
+}
 }
 </script>
 </body>
