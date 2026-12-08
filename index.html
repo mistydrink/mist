@@ -130,9 +130,6 @@ footer{border-top:1px solid var(--line);padding:28px var(--pad) 40px;color:var(-
 .bar{height:4px;background:var(--line);margin-top:12px}
 .bar i{display:block;height:100%;background:var(--ink)}
 #fx{position:fixed;inset:0;z-index:85;pointer-events:none;width:100%;height:100%}
-.comet{position:fixed;z-index:40;width:150px;height:40px;cursor:pointer;animation:fly 1.6s linear forwards}
-.comet::before{content:"";position:absolute;right:0;top:50%;width:150px;height:2px;transform:translateY(-50%);background:linear-gradient(90deg,transparent,#d0d0d0 70%,#fff)}
-@keyframes fly{from{transform:translate(0,0) rotate(18deg);opacity:0}10%{opacity:1}to{transform:translate(-70vw,24vw) rotate(18deg);opacity:0}}
 
 @media (max-width:900px){
   .ch,.ch.flip{grid-template-columns:minmax(0,1fr)}
@@ -383,7 +380,6 @@ function dialog(html, buttons) {
 
 const EGGS = [
   ['konami', 'Konami code', 'an old cheat code still works here'],
-  ['comet', 'Shooting star', 'keep an eye on the sky'],
   ['sudo', 'sudo', 'ask the terminal for more power'],
   ['answer', 'The answer', 'type the answer to everything'],
 ];
@@ -579,15 +575,6 @@ function warp() {
   })(t0);
   toast('Konami code', 'Snow on.');
 }
-function comet() {
-  if (document.hidden || heroOn) return;
-  const c = document.createElement('div'); c.className = 'comet';
-  c.style.left = (55 + Math.random() * 45) + 'vw'; c.style.top = (6 + Math.random() * 40) + 'vh';
-  c.addEventListener('click', () => { c.remove(); award('comet') || toast('Star caught', 'Make a wish.'); });
-  document.body.append(c);
-  setTimeout(() => c.remove(), 1700);
-}
-if (!reduce) (function loop() { setTimeout(() => { comet(); loop(); }, 7000 + Math.random() * 8000); })();
 
 const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
 let kpos = 0, typed = '';
