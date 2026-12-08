@@ -86,8 +86,9 @@ h2{margin:0;font:400 clamp(56px,7.4vw,112px)/.92 var(--serif);letter-spacing:-.0
 .xp h3{margin:0 0 6px;font-size:22px;font-weight:700;letter-spacing:-.015em}
 .xp p{margin:0;color:var(--dim)}
 
-.stack{display:block;border-top:1px solid var(--line)}
-.stack .ch-body{max-width:1240px;margin:0 auto}
+.stack,.solo{display:block;border-top:1px solid var(--line)}
+.stack .ch-body,.solo .ch-body{max-width:1240px;margin:0 auto}
+.solo .ch-body>:not(.ch-head){max-width:720px}
 .stack-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:start}
 .apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
 .app{aspect-ratio:1;background:none;border:0;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);cursor:pointer;display:grid;place-content:center;justify-items:center;gap:6px;padding:6px;font-size:12px;color:var(--dim);transition:background .2s,color .2s}
@@ -321,8 +322,7 @@ footer{border-top:1px solid var(--line);padding:28px var(--pad) 40px;color:var(-
     </div>
   </section>
 
-  <section class="ch" id="contact" aria-labelledby="contact-h">
-    <figure class="panel"><img src="img/wings.webp" width="2080" height="2400" loading="lazy" decoding="async" alt="" style="object-position:40% 40%"></figure>
+  <section class="solo" id="contact" aria-labelledby="contact-h">
     <div class="ch-body">
       <div class="ch-head"><span class="ch-no">05</span><h2 id="contact-h">Contact</h2></div>
       <p class="lead">Got a project, a mod idea or a job? Send me a message.</p>
