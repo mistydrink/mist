@@ -361,12 +361,13 @@ const Ascii = (() => {
   const x = cv.getContext('2d'), host = cv.parentElement;
   const FOG = ' .,:;~-=+*%#';
   const SCRAMBLE = '!<>-_/[]{}=+*^?#%&$01';
-  const CW = 10, CH = 18;
+  let CW = 10, CH = 18;
   let W, H, C, R, N, u, v, u0, v0, d, d0, p, dv, parts = [];
   const I = (i, j) => i + (C + 2) * j;
   const build = () => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = cv.clientWidth; H = cv.clientHeight;
+    CW = W < 700 ? 7 : 10; CH = W < 700 ? 13 : 18;
     cv.width = W * dpr; cv.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
     C = Math.ceil(W / CW); R = Math.ceil(H / CH); N = (C + 2) * (R + 2);
     u = new Float32Array(N); v = new Float32Array(N); u0 = new Float32Array(N); v0 = new Float32Array(N);
@@ -441,7 +442,7 @@ const Ascii = (() => {
     const fade = Math.exp(-dt * 0.45), damp = Math.exp(-dt * 1.1);
     for (let k = 0; k < N; k++) { d[k] *= fade; u[k] *= damp; v[k] *= damp; }
     x.fillStyle = '#050505'; x.fillRect(0, 0, W, H);
-    x.font = '14px JetBrains Mono, monospace'; x.textBaseline = 'top';
+    x.font = Math.round(CW * 1.4) + 'px JetBrains Mono, monospace'; x.textBaseline = 'top';
     for (let j = 1; j <= R; j++) for (let i = 1; i <= C; i++) {
       const k = I(i, j), dd = d[k]; if (dd < 0.04) continue;
       const g = Math.min(FOG.length - 1, (dd * (FOG.length - 1)) | 0); if (g === 0) continue;
@@ -450,7 +451,7 @@ const Ascii = (() => {
       x.fillStyle = 'rgb(' + Math.round(l * (1 - sp * 0.35)) + ',' + Math.round(l * (1 - sp * 0.08)) + ',' + Math.min(255, Math.round(l * (1 + sp * 0.45))) + ')';
       x.fillText(FOG[g], (i - 1) * CW, (j - 1) * CH);
     }
-    x.font = '700 18px JetBrains Mono, monospace';
+    x.font = '700 ' + Math.round(CW * 1.8) + 'px JetBrains Mono, monospace';
     for (const q of parts) {
       const ci = Math.max(1, Math.min(C, Math.round(q.x) + 1)), cj = Math.max(1, Math.min(R, Math.round(q.y) + 1)), k = I(ci, cj);
       const fsp = Math.hypot(u[k], v[k]), cpl = fsp > 14 ? (fsp - 14) / fsp * dt * 4 : 0;
