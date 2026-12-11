@@ -119,7 +119,7 @@ a.shot:hover img,.pj:hover .shot img{transform:scale(1.025);filter:grayscale(0)}
 footer{margin-top:clamp(96px,16vh,170px);padding:28px 0 40px;border-top:1px solid var(--line);color:var(--faint);font:12px var(--mono)}
 
 #toasts{position:fixed;top:16px;right:12px;z-index:80;display:grid;gap:10px;width:min(340px,calc(100vw - 24px))}
-.toast{padding:14px 16px;background:var(--ink);color:var(--bg);animation:tin .45s var(--ease)}
+.toast{padding:14px 16px;background:var(--ink);color:var(--bg);animation:tin .45s var(--ease);cursor:pointer}
 .toast.out{animation:tout .35s forwards}
 .toast b{display:block;font-size:14px}
 .toast span{font-size:13px;opacity:.75}
@@ -316,13 +316,15 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-function toast(title, text) {
+function toast(title, text, sticky = false) {
   const t = document.createElement('div');
   t.className = 'toast';
   t.innerHTML = `<b>${esc(title)}</b><span>${esc(text)}</span>`;
   const box = $('#toasts'); box.prepend(t);
   while (box.children.length > 3) box.lastChild.remove();
-  setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 400); }, 5200);
+  const close = () => { if (t.isConnected && !t.classList.contains('out')) { t.classList.add('out'); setTimeout(() => t.remove(), 400); } };
+  t.addEventListener('click', close);
+  if (!sticky) setTimeout(close, 5200);
 }
 function dialog(html, buttons) {
   const s = document.createElement('div');
@@ -519,7 +521,7 @@ $('#send').addEventListener('click', () => {
 });
 $('#copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(EMAIL); toast('Copied', EMAIL + ' is on your clipboard.'); }
-  catch (e) { toast('Copy blocked', 'Your browser blocked it. The address is ' + EMAIL); }
+  catch (e) { toast('Copy blocked', 'Your browser blocked it. The address is ' + EMAIL, true); }
 });
 
 const fx = $('#fx');
