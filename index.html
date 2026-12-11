@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/hero-sky.webp" fetchpriority="high">
 <style>
 :root{
   --bg:#0a0a0a; --ink:#ececec; --dim:rgba(236,236,236,.68); --faint:rgba(236,236,236,.44); --line:rgba(236,236,236,.13); --rule:rgba(236,236,236,.82);
@@ -29,17 +28,12 @@ img{display:block;max-width:100%}
 .skip{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 14px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
 .skip:focus{top:12px}
 
-.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#050505;isolation:isolate}
-.scene{position:absolute;inset:0;perspective:1100px;overflow:hidden}
-.scene-in{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
-.layer{position:absolute;inset:-5%;will-change:transform}
-.layer img{width:100%;height:100%;object-fit:cover;object-position:70% 18%;user-select:none;-webkit-user-drag:none}
-#snow{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:2}
-.hero::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(5,5,5,.6),transparent 40%),linear-gradient(0deg,var(--bg),transparent 16%)}
-.hero-text{position:absolute;z-index:4;top:clamp(56px,10vh,120px);left:var(--pad);right:var(--pad)}
-.hero h1{margin:0;font-size:clamp(76px,11.5vw,184px);font-weight:800;letter-spacing:-.055em;line-height:.86;text-shadow:0 6px 40px rgba(0,0,0,.55)}
-.roles{list-style:none;margin:clamp(30px,3.4vw,56px) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;font:500 clamp(12px,1.1vw,14px)/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;text-shadow:0 2px 14px #000}
-.roles li+li::before{content:"/";margin-right:22px;color:var(--faint)}
+.hero{position:relative;height:100svh;min-height:520px;overflow:hidden;background:#050505;cursor:crosshair;touch-action:pan-y;border-bottom:1px dashed rgba(236,236,236,.25)}
+#ascii{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hero-text{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(28px,6vh,56px);pointer-events:none}
+.who{margin:0;font:400 13px var(--mono);color:var(--faint)}
+.tag{margin:8px 0 0;font:500 clamp(16px,1.6vw,22px)/1.4 var(--mono);color:var(--ink);max-width:46ch}
 
 .shell{display:grid;grid-template-columns:minmax(300px,5fr) minmax(0,7fr);gap:clamp(40px,6vw,110px);max-width:1440px;margin:0 auto;padding:0 var(--pad)}
 .side{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;padding:clamp(48px,9vh,96px) 0 clamp(32px,6vh,64px)}
@@ -136,7 +130,6 @@ footer{margin-top:clamp(96px,16vh,170px);padding:28px 0 40px;border-top:1px soli
 .egg-list .no{color:var(--faint)}
 .bar{height:4px;background:var(--line);margin-top:12px}
 .bar i{display:block;height:100%;background:var(--ink)}
-#fx{position:fixed;inset:0;z-index:85;pointer-events:none;width:100%;height:100%}
 
 @media (max-width:1000px){
   .shell{grid-template-columns:minmax(0,1fr);gap:0}
@@ -148,8 +141,6 @@ footer{margin-top:clamp(96px,16vh,170px);padding:28px 0 40px;border-top:1px soli
   .apps{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media (max-width:560px){
-  .roles{flex-direction:column;gap:4px}
-  .roles li+li::before{content:none}
   .apps{grid-template-columns:repeat(3,minmax(0,1fr))}
   .xp li{grid-template-columns:minmax(0,1fr)}
   .xp .n{line-height:1}
@@ -166,19 +157,11 @@ footer{margin-top:clamp(96px,16vh,170px);padding:28px 0 40px;border-top:1px soli
 <body>
 <a class="skip" href="#projects">Skip to projects</a>
 <header class="hero" id="top">
-  <div class="scene" aria-hidden="true">
-    <div class="scene-in" id="scene">
-      <div class="layer" data-d=".06"><img src="img/hero-sky.webp" width="2400" height="1748" alt="" fetchpriority="high"></div>
-      <div class="layer" data-d=".22"><img src="img/hero-far.webp" width="2400" height="1748" alt=""></div>
-      <div class="layer" data-d=".46"><img src="img/hero-mid.webp" width="2400" height="1748" alt=""></div>
-      <div class="layer" data-d=".7"><img src="img/hero-climber.webp" width="2400" height="1748" alt=""></div>
-      <div class="layer" data-d="1"><img src="img/hero-snow.webp" width="2400" height="1748" alt=""></div>
-    </div>
-    <canvas id="snow"></canvas>
-  </div>
+  <canvas id="ascii" role="img" aria-label="The name misty drawn in ASCII characters inside drifting mist that swirls around the cursor"></canvas>
+  <h1 class="sr">misty</h1>
   <div class="hero-text">
-    <h1>misty</h1>
-    <ul class="roles"><li>web developer</li><li>game developer</li><li>fintech developer</li></ul>
+    <p class="who">$ whoami</p>
+    <p class="tag">Software engineer. I build web apps, games and trading software.</p>
   </div>
 </header>
 
@@ -310,7 +293,6 @@ footer{margin-top:clamp(96px,16vh,170px);padding:28px 0 40px;border-top:1px soli
 </div>
 
 <div id="toasts" aria-live="polite"></div>
-<canvas id="fx" aria-hidden="true"></canvas>
 
 <script>
 {
@@ -377,85 +359,122 @@ function showEggs() {
 
 const hero = $('#top');
 let heroOn = true;
-new IntersectionObserver(([en]) => { heroOn = en.isIntersecting; if (heroOn) Snow.kick(); }).observe(hero);
-
-if (!reduce) {
-  const scene = $('#scene'), layers = $$('.layer', scene).map(el => [el, +el.dataset.d]);
-  let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, last = 0;
-  const step = now => {
-    const dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
-    const k = 1 - Math.exp(-dt * 3.4);
-    cx = lerp(cx, tx, k); cy = lerp(cy, ty, k);
-    const m = Math.min(innerWidth, 1600) * .022;
-    for (const [el, d] of layers) el.style.transform = `translate3d(${(-cx * d * m).toFixed(2)}px,${(-cy * d * m * .7).toFixed(2)}px,0)`;
-    scene.style.transform = `rotateX(${(cy * 1.1).toFixed(3)}deg) rotateY(${(-cx * 1.1).toFixed(3)}deg)`;
-    raf = Math.abs(tx - cx) + Math.abs(ty - cy) > .0004 ? requestAnimationFrame(step) : 0;
+const Ascii = (() => {
+  const cv = $('#ascii');
+  const x = cv.getContext('2d'), host = cv.parentElement;
+  const FOG = ' .,:;~-=+*%#';
+  const SCRAMBLE = '!<>-_/[]{}=+*^?#%&$01';
+  const CW = 10, CH = 18;
+  let W, H, C, R, N, u, v, u0, v0, d, d0, p, dv, parts = [];
+  const I = (i, j) => i + (C + 2) * j;
+  const build = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    C = Math.ceil(W / CW); R = Math.ceil(H / CH); N = (C + 2) * (R + 2);
+    u = new Float32Array(N); v = new Float32Array(N); u0 = new Float32Array(N); v0 = new Float32Array(N);
+    d = new Float32Array(N); d0 = new Float32Array(N); p = new Float32Array(N); dv = new Float32Array(N);
+    const off = document.createElement('canvas'); off.width = C; off.height = R;
+    const o = off.getContext('2d'); o.fillStyle = '#fff'; o.textBaseline = 'middle';
+    const fs = Math.min(R * 0.66, C * 0.27);
+    o.font = '800 ' + fs + 'px JetBrains Mono, monospace';
+    const tw = o.measureText('misty').width;
+    o.fillText('misty', (C - tw) / 2, R * 0.47);
+    const m = o.getImageData(0, 0, C, R).data;
+    parts = [];
+    for (let j = 0; j < R; j++) for (let i = 0; i < C; i++) {
+      const a = m[(j * C + i) * 4 + 3] / 255;
+      if (a > 0.3) parts.push({ hx: i, hy: j, x: Math.random() * C, y: Math.random() * R, vx: 0, vy: 0, a, g: '#' });
+    }
   };
-  const go = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
-  hero.addEventListener('mousemove', e => {
-    const r = hero.getBoundingClientRect();
-    tx = (e.clientX - r.left) / r.width * 2 - 1; ty = (e.clientY - r.top) / r.height * 2 - 1; go();
-  }, { passive: true });
-  hero.addEventListener('mouseleave', () => { tx = 0; ty = 0; go(); });
-}
-
-const Snow = (() => {
-  const cv = $('#snow'), x = cv.getContext('2d');
-  const small = innerWidth < 700 || (navigator.hardwareConcurrency || 8) <= 4;
-  const N = reduce ? 70 : small ? 320 : 800;
-  const mk = any => { const z = Math.pow(Math.random(), 1.8); return { x: Math.random(), y: any ? Math.random() : -.05, z, ph: Math.random() * 6.28, s: 1 + z * 4.6 + (Math.random() < .04 ? 5 : 0) }; };
-  const flakes = Array.from({ length: N }, () => mk(true));
-  let W = 0, H = 0;
-  const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W * d); cv.height = Math.round(H * d); x.setTransform(d, 0, 0, d, 0, 0); };
-  addEventListener('resize', size); size();
-  let raf = 0, last = 0, t = 0, gust = 0, wind = 0;
-  const m = { x: 0, y: 0, sx: 0, sy: 0 };
-  if (!reduce) addEventListener('mousemove', e => { m.x = e.clientX / innerWidth * 2 - 1; m.y = e.clientY / innerHeight * 2 - 1; }, { passive: true });
-  function frame(now) {
+  const bnd = f => { for (let i = 0; i <= C + 1; i++) { f[I(i, 0)] = 0; f[I(i, R + 1)] = 0; } for (let j = 0; j <= R + 1; j++) { f[I(0, j)] = 0; f[I(C + 1, j)] = 0; } };
+  const advect = (dst, src, dt) => {
+    for (let j = 1; j <= R; j++) for (let i = 1; i <= C; i++) {
+      let px = i - dt * u[I(i, j)], py = j - dt * v[I(i, j)];
+      px = Math.max(0.5, Math.min(C + 0.5, px)); py = Math.max(0.5, Math.min(R + 0.5, py));
+      const i0 = px | 0, j0 = py | 0, s1 = px - i0, t1 = py - j0;
+      dst[I(i, j)] = (1 - s1) * ((1 - t1) * src[I(i0, j0)] + t1 * src[I(i0, j0 + 1)]) + s1 * ((1 - t1) * src[I(i0 + 1, j0)] + t1 * src[I(i0 + 1, j0 + 1)]);
+    }
+    bnd(dst);
+  };
+  const project = () => {
+    for (let j = 1; j <= R; j++) for (let i = 1; i <= C; i++) { dv[I(i, j)] = -0.5 * (u[I(i + 1, j)] - u[I(i - 1, j)] + v[I(i, j + 1)] - v[I(i, j - 1)]); p[I(i, j)] = 0; }
+    for (let k = 0; k < 14; k++) for (let j = 1; j <= R; j++) for (let i = 1; i <= C; i++) p[I(i, j)] = (dv[I(i, j)] + p[I(i - 1, j)] + p[I(i + 1, j)] + p[I(i, j - 1)] + p[I(i, j + 1)]) / 4;
+    for (let j = 1; j <= R; j++) for (let i = 1; i <= C; i++) { u[I(i, j)] -= 0.5 * (p[I(i + 1, j)] - p[I(i - 1, j)]); v[I(i, j)] -= 0.5 * (p[I(i, j + 1)] - p[I(i, j - 1)]); }
+    bnd(u); bnd(v);
+  };
+  const splat = (cx, cy, fx, fy, amt, rad) => {
+    const r2 = rad * rad;
+    for (let j = Math.max(1, (cy - rad) | 0); j <= Math.min(R, (cy + rad) | 0); j++) for (let i = Math.max(1, (cx - rad) | 0); i <= Math.min(C, (cx + rad) | 0); i++) {
+      const dx = i - cx, dy = j - cy, q = dx * dx + dy * dy; if (q > r2) continue;
+      const w = 1 - q / r2; u[I(i, j)] += fx * w; v[I(i, j)] += fy * w; d[I(i, j)] = Math.min(1.6, d[I(i, j)] + amt * w);
+    }
+  };
+  build();
+  let mx = -99, my = -99, pmx = -99, pmy = -99, down = false, last = performance.now(), t = 0, inside = false;
+  const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / CW, (e.clientY - r.top) / CH]; };
+  const onMove = e => { [mx, my] = pos(e); if (!inside) { pmx = mx; pmy = my; inside = true; } };
+  const shock = (cx, cy) => {
+    for (let k = 0; k < 16; k++) { const a = k / 16 * Math.PI * 2; splat(cx + Math.cos(a) * 2, cy + Math.sin(a) * 1.2, Math.cos(a) * 90, Math.sin(a) * 60, 0.9, 3.2); }
+    for (const q of parts) { const dx = q.x - cx, dy = (q.y - cy) * 1.8, r = Math.hypot(dx, dy) + 0.5; if (r < 26) { const f = (26 - r) * 2.2; q.vx += dx / r * f; q.vy += dy / r * f * 0.6; } }
+  };
+  const onDown = e => { down = true; const [cx, cy] = pos(e); shock(cx, cy); };
+  const onUp = () => { down = false; };
+  const onLeave = () => { inside = false; mx = my = -99; };
+  host.addEventListener('pointermove', onMove); host.addEventListener('pointerdown', onDown);
+  window.addEventListener('pointerup', onUp); host.addEventListener('pointerleave', onLeave);
+  let raf = 0;
+  const frame = now => {
     raf = 0;
     if (document.hidden || !heroOn) return;
-    const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; t += dt;
-    const storm = reduce ? .2 : .6;
-    gust *= Math.exp(-dt * .7);
-    wind = lerp(wind, (Math.sin(t * .23) * .6 + Math.sin(t * .71) * .25) * storm + gust * 3, Math.min(1, dt * 1.5));
-    m.sx = lerp(m.sx, m.x, Math.min(1, dt * 3)); m.sy = lerp(m.sy, m.y, Math.min(1, dt * 3));
-    x.clearRect(0, 0, W, H);
-    const B = [[], [], []], big = [];
-    const tail = .012 + gust * .02;
-    for (const f of flakes) {
-      const sp = (.03 + f.z * .16) * (1 + storm * .9 + gust);
-      const vx = wind * (.04 + f.z * .14) + Math.sin(t * 1.3 + f.ph) * .006, vy = sp * (H > W ? .7 : 1);
-      f.y += vy * dt; f.x += vx * dt;
-      if (f.y > 1.05 || f.x < -.1 || f.x > 1.1) { Object.assign(f, mk(false)); if (wind > .4) { f.x = -.05; f.y = Math.random(); } else if (wind < -.4) { f.x = 1.05; f.y = Math.random(); } }
-      const px = (f.x + m.sx * f.z * .035) * W, py = (f.y + m.sy * f.z * .02) * H;
-      if (f.s > 6) { big.push(px, py, f.s); continue; }
-      B[f.z < .3 ? 0 : f.z < .65 ? 1 : 2].push(px, py, px - vx * W * tail, py - vy * H * tail);
+    if (cv.clientWidth !== W || cv.clientHeight !== H) build();
+    const dt = Math.min(0.033, (now - last) / 1000); last = now; t += dt;
+    if (inside) {
+      const fx = (mx - pmx) / Math.max(dt, 0.008), fy = (my - pmy) / Math.max(dt, 0.008);
+      const sp = Math.hypot(fx, fy);
+      if (sp > 0.5) splat(mx, my, fx * 0.35 * (down ? 2 : 1), fy * 0.35 * (down ? 2 : 1), Math.min(0.6, sp * 0.004) * (down ? 2 : 1), down ? 4.5 : 3);
+      pmx = mx; pmy = my;
     }
-    x.lineCap = 'round';
-    const LW = [1.1, 2, 3.4], AL = [.4, .65, .9];
-    for (let k = 0; k < 3; k++) {
-      const b = B[k];
-      if (!b.length) continue;
-      for (const [col, w, a] of [['0,0,0', LW[k] + 1.6, .16], ['255,255,255', LW[k], AL[k]]]) {
-        x.strokeStyle = `rgba(${col},${a})`; x.lineWidth = w;
-        x.beginPath();
-        for (let n = 0; n < b.length; n += 4) { x.moveTo(b[n], b[n + 1]); x.lineTo(b[n + 2], b[n + 3]); }
-        x.stroke();
-      }
+    if (!reduce) {
+      if (Math.random() < 0.5) splat(Math.random() * C, R * (0.45 + Math.random() * 0.55), 6 + Math.random() * 6, -Math.random() * 3, 0.12, 4 + Math.random() * 3);
+      if (Math.random() < 0.12) splat(2, Math.random() * R, 10, 0, 0.06, 5);
     }
-    for (let n = 0; n < big.length; n += 3) {
-      const px = big[n], py = big[n + 1], r = big[n + 2];
-      const g = x.createRadialGradient(px, py, 0, px, py, r);
-      g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(.6, 'rgba(240,240,240,.45)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-      x.fillStyle = g; x.beginPath(); x.arc(px, py, r, 0, 6.283); x.fill();
+    u0.set(u); v0.set(v); advect(u, u0, dt); advect(v, v0, dt); project();
+    d0.set(d); advect(d, d0, dt);
+    const fade = Math.exp(-dt * 0.45), damp = Math.exp(-dt * 1.1);
+    for (let k = 0; k < N; k++) { d[k] *= fade; u[k] *= damp; v[k] *= damp; }
+    x.fillStyle = '#050505'; x.fillRect(0, 0, W, H);
+    x.font = '14px JetBrains Mono, monospace'; x.textBaseline = 'top';
+    for (let j = 1; j <= R; j++) for (let i = 1; i <= C; i++) {
+      const k = I(i, j), dd = d[k]; if (dd < 0.04) continue;
+      const g = Math.min(FOG.length - 1, (dd * (FOG.length - 1)) | 0); if (g === 0) continue;
+      const sp = Math.min(1, Math.hypot(u[k], v[k]) / 40);
+      const l = Math.round(60 + Math.min(1, dd) * 150);
+      x.fillStyle = 'rgb(' + Math.round(l * (1 - sp * 0.35)) + ',' + Math.round(l * (1 - sp * 0.08)) + ',' + Math.min(255, Math.round(l * (1 + sp * 0.45))) + ')';
+      x.fillText(FOG[g], (i - 1) * CW, (j - 1) * CH);
+    }
+    x.font = '700 18px JetBrains Mono, monospace';
+    for (const q of parts) {
+      const ci = Math.max(1, Math.min(C, Math.round(q.x) + 1)), cj = Math.max(1, Math.min(R, Math.round(q.y) + 1)), k = I(ci, cj);
+      const fsp = Math.hypot(u[k], v[k]), cpl = fsp > 14 ? (fsp - 14) / fsp * dt * 4 : 0;
+      q.vx += u[k] * cpl + (q.hx - q.x) * dt * 16; q.vy += v[k] * cpl + (q.hy - q.y) * dt * 16;
+      if (inside) { const dx = q.x - mx, dy = (q.y - my) * 1.8, r = Math.hypot(dx, dy); if (r < 7) { const f = (7 - r) * dt * 60 / (r + 0.3); q.vx += dx * f; q.vy += dy * f * 0.5; } }
+      const fr = Math.exp(-dt * 6); q.vx *= fr; q.vy *= fr; q.x += q.vx * dt; q.y += q.vy * dt;
+      const off = Math.hypot(q.x - q.hx, q.y - q.hy);
+      if (off > 0.6) { if (Math.random() < 0.3) q.g = SCRAMBLE[(Math.random() * SCRAMBLE.length) | 0]; }
+      else q.g = q.a > 0.85 ? '█' : q.a > 0.6 ? '▓' : '▒';
+      const l = Math.round(255 - Math.min(1, off / 6) * 120);
+      x.fillStyle = off > 0.6 ? 'rgb(' + Math.round(l * 0.75) + ',' + Math.round(l * 0.92) + ',' + l + ')' : '#f2f2f2';
+      x.fillText(q.g, q.x * CW, q.y * CH);
     }
     raf = requestAnimationFrame(frame);
-  }
-  function kick() { if (!raf && !document.hidden && heroOn) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  };
+  const kick = () => { if (!raf && !document.hidden && heroOn) { last = performance.now(); raf = requestAnimationFrame(frame); } };
   document.addEventListener('visibilitychange', kick);
   kick();
-  return { kick, burst(k = 1) { gust = Math.max(gust, k); kick(); } };
+  return { kick, shock: () => shock(C / 2, R * 0.47) };
 })();
+new IntersectionObserver(([en]) => { heroOn = en.isIntersecting; if (heroOn) Ascii.kick(); }).observe(hero);
 
 {
   const links = $$('.toc a'), pics = $$('.side-panel img');
@@ -529,30 +548,10 @@ $('#copy').addEventListener('click', async () => {
   catch (e) { toast('Copy blocked', 'Your browser blocked it. The address is ' + EMAIL, true); }
 });
 
-const fx = $('#fx');
 function warp() {
   award('konami');
-  Snow.burst(2.2);
-  const x = fx.getContext('2d'), w = fx.width = innerWidth, h = fx.height = innerHeight;
-  const flakes = Array.from({ length: 320 }, () => ({ x: Math.random() * w * 1.4 - w * .4, y: Math.random() * h, v: 600 + Math.random() * 1400, l: 20 + Math.random() * 70 }));
-  const t0 = performance.now(), dur = reduce ? 900 : 2400;
-  (function step(now) {
-    const k = (now - t0) / dur;
-    x.clearRect(0, 0, w, h);
-    if (k >= 1) return;
-    const fade = Math.sin(k * Math.PI);
-    x.fillStyle = `rgba(255,255,255,${(fade * .18).toFixed(3)})`; x.fillRect(0, 0, w, h);
-    x.lineCap = 'round'; x.lineWidth = 2;
-    x.strokeStyle = `rgba(255,255,255,${(fade * .85).toFixed(2)})`;
-    x.beginPath();
-    for (const f of flakes) {
-      const px = f.x + f.v * k * 1.2, py = f.y + f.v * k * .35;
-      x.moveTo(px, py); x.lineTo(px - f.l, py - f.l * .3);
-    }
-    x.stroke();
-    requestAnimationFrame(step);
-  })(t0);
-  toast('Konami code', 'Snow on.');
+  Ascii.shock();
+  toast('Konami code', 'Shockwave.');
 }
 
 const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
