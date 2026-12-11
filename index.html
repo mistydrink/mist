@@ -139,7 +139,9 @@ footer{margin-top:clamp(96px,16vh,170px);padding:28px 0 40px;border-top:1px soli
 @media (max-width:1000px){
   .shell{grid-template-columns:minmax(0,1fr);gap:0}
   .side{position:relative;height:auto;padding:56px 0 8px}
-  .toc,.side-panel{display:none}
+  .side-panel{display:none}
+  .toc{display:flex;flex-wrap:wrap;gap:4px 22px;width:auto;margin-top:28px}
+  .toc i{display:none}
   .content{padding-top:56px}
   .apps{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
