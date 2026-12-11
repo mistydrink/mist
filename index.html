@@ -374,7 +374,7 @@ const Ascii = (() => {
     d = new Float32Array(N); d0 = new Float32Array(N); p = new Float32Array(N); dv = new Float32Array(N);
     const off = document.createElement('canvas'); off.width = C; off.height = R;
     const o = off.getContext('2d'); o.fillStyle = '#fff'; o.textBaseline = 'middle';
-    const fs = Math.min(R * 0.66, C * 0.27);
+    const fs = Math.min(R * 0.66, C * (W < 700 ? 0.31 : 0.27));
     o.font = '800 ' + fs + 'px JetBrains Mono, monospace';
     const tw = o.measureText('misty').width;
     o.fillText('misty', (C - tw) / 2, R * 0.47);
