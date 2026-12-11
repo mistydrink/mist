@@ -465,6 +465,7 @@ const Snow = (() => {
   };
   const obs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) show(en.target.id); }), { rootMargin: '-35% 0px -60% 0px' });
   $$('.sec').forEach(sec => obs.observe(sec));
+  addEventListener('scroll', () => { if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) show('contact'); }, { passive: true });
 }
 
 const STACK = [
