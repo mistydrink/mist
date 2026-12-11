@@ -10,28 +10,22 @@
 <link rel="preload" as="image" href="img/hero-sky.webp" fetchpriority="high">
 <style>
 :root{
-  --bg:#0a0a0a; --ink:#ebebeb; --dim:rgba(235,235,235,.66); --faint:rgba(235,235,235,.42); --line:rgba(235,235,235,.14); --rule:rgba(235,235,235,.85);
+  --bg:#0a0a0a; --ink:#ececec; --dim:rgba(236,236,236,.68); --faint:rgba(236,236,236,.44); --line:rgba(236,236,236,.13); --rule:rgba(236,236,236,.82);
   --sans:"Inter",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
   --serif:"Instrument Serif",Georgia,serif;
   --mono:"Martian Mono",ui-monospace,Menlo,monospace;
-  --pad:clamp(20px,5vw,88px);
+  --pad:clamp(20px,5vw,72px);
   --ease:cubic-bezier(.22,.8,.2,1);
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 button{font:inherit;color:inherit}
 img{display:block;max-width:100%}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-
-.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:clamp(12px,2.4vw,32px);padding:18px var(--pad);font-size:13px;font-weight:500;letter-spacing:.02em;mix-blend-mode:difference;color:#fff}
-.nav.solid{mix-blend-mode:normal;background:rgba(10,10,10,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
-.nav{transition:background .3s ease}
-.nav a{text-decoration:none}
-.nav a:hover{text-decoration:underline;text-underline-offset:4px}
-.nav .home{font-weight:800;font-size:15px;letter-spacing:-.02em;margin-right:auto}
-.nav svg{display:block}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 14px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
 
 .hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#050505;isolation:isolate}
 .scene{position:absolute;inset:0;perspective:1100px;overflow:hidden}
@@ -39,92 +33,91 @@ img{display:block;max-width:100%}
 .layer{position:absolute;inset:-5%;will-change:transform}
 .layer img{width:100%;height:100%;object-fit:cover;object-position:70% 18%;user-select:none;-webkit-user-drag:none}
 #snow{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:2}
-.hero::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(5,5,5,.55),transparent 38%),linear-gradient(0deg,rgba(10,10,10,1),transparent 14%)}
-.hero-text{position:absolute;z-index:4;top:clamp(84px,13vh,140px);left:var(--pad);right:var(--pad)}
+.hero::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(5,5,5,.6),transparent 40%),linear-gradient(0deg,var(--bg),transparent 16%)}
+.hero-text{position:absolute;z-index:4;top:clamp(56px,10vh,120px);left:var(--pad);right:var(--pad)}
 .hero h1{margin:0;font-size:clamp(76px,11.5vw,184px);font-weight:800;letter-spacing:-.055em;line-height:.86;text-shadow:0 6px 40px rgba(0,0,0,.55)}
 .roles{list-style:none;margin:clamp(30px,3.4vw,56px) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;font:500 clamp(12px,1.1vw,14px)/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;text-shadow:0 2px 14px #000}
 .roles li+li::before{content:"/";margin-right:22px;color:var(--faint)}
 
-.ch{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);border-top:1px solid var(--line)}
-.ch.flip{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
-.ch.flip .panel{order:2}
-.panel{position:sticky;top:0;height:100svh;margin:0;overflow:hidden;background:#000;clip-path:inset(0 0 100% 0);transition:clip-path 1.4s var(--ease)}
-.panel img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.04);transform:scale(1.14);transition:transform 2.2s var(--ease)}
-.panel.in{clip-path:inset(0)}
-.panel.in img{transform:scale(1)}
-.panel::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(235,235,235,.18)}
-.ch-body{padding:clamp(96px,14vh,160px) var(--pad) clamp(80px,12vh,140px);max-width:820px;width:100%}
-.ch.flip .ch-body{justify-self:end}
-.ch-head{display:flex;align-items:baseline;gap:18px;margin:0 0 clamp(28px,5vh,56px)}
-.ch-no{font:500 12px var(--mono);color:var(--faint);letter-spacing:.08em}
-h2{margin:0;font:400 clamp(56px,7.4vw,112px)/.92 var(--serif);letter-spacing:-.02em}
-.lead{color:var(--dim);margin:0;max-width:60ch}
-.big{font-size:clamp(20px,2vw,26px);line-height:1.45;color:var(--ink);font-weight:500;letter-spacing:-.01em;max-width:30ch}
+.shell{display:grid;grid-template-columns:minmax(300px,5fr) minmax(0,7fr);gap:clamp(40px,6vw,110px);max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.side{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;padding:clamp(48px,9vh,96px) 0 clamp(32px,6vh,64px)}
+.side .name{font-weight:800;font-size:clamp(40px,4vw,56px);letter-spacing:-.045em;line-height:1;text-decoration:none}
+.side .role{margin:14px 0 0;font:500 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--dim)}
+.side .bio{margin:18px 0 0;color:var(--dim);max-width:34ch}
+.toc{display:grid;gap:2px;margin-top:clamp(28px,6vh,56px);width:max-content}
+.toc a{display:flex;align-items:center;gap:16px;min-height:36px;text-decoration:none;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--faint);transition:color .25s}
+.toc i{display:block;width:32px;height:1px;background:currentColor;transition:width .3s var(--ease)}
+.toc a:hover,.toc a.on{color:var(--ink)}
+.toc a:hover i,.toc a.on i{width:72px}
+.side-panel{position:relative;flex:1;min-height:120px;margin:clamp(24px,5vh,48px) 0 0;overflow:hidden;border:1px solid var(--line)}
+.side-panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);opacity:0;transform:scale(1.06);transition:opacity 1s ease,transform 1.6s var(--ease)}
+.side-panel img.on{opacity:1;transform:scale(1)}
+.socials{display:flex;gap:6px;margin-top:20px}
+.socials a{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);color:var(--dim);transition:color .2s,border-color .2s}
+.socials a:hover{color:var(--ink);border-color:var(--rule)}
 
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.content{padding:clamp(48px,9vh,96px) 0 0}
+.sec+.sec{margin-top:clamp(96px,16vh,170px)}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 clamp(28px,5vh,44px);padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.sec-h h2{margin:0;font:400 clamp(44px,5vw,72px)/.95 var(--serif);letter-spacing:-.015em}
+.sec-h span{font:500 12px var(--mono);color:var(--faint);letter-spacing:.08em}
+.lead{color:var(--dim);margin:0;max-width:62ch}
+
+.pj{display:block;padding:clamp(28px,4vh,40px) 0;border-bottom:1px solid var(--line)}
+.pj:first-of-type{padding-top:0}
+.shot{position:relative;display:block;overflow:hidden;border:1px solid var(--line);background:#0c0c0c;aspect-ratio:46/30}
+.shot img,.shot svg{width:100%;height:100%;object-fit:cover;object-position:top;display:block;filter:grayscale(1);transition:transform .9s var(--ease),filter .6s ease}
+a.shot:hover img,.pj:hover .shot img{transform:scale(1.025);filter:grayscale(0)}
+.badge{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:6px;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:6px 10px;background:var(--ink);color:var(--bg)}
+.pj-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:22px;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--faint)}
+.pj-meta b{font-weight:500;color:var(--ink)}
+.pj h3{margin:10px 0 12px;font:400 clamp(34px,3.2vw,46px)/1 var(--serif);letter-spacing:-.01em}
+.pj h3 a{text-decoration:none}
+.pj h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px;padding:0;list-style:none}
+.chips li{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;padding:5px 9px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;text-decoration:none;font-weight:600;font-size:14px;cursor:pointer;border:1px solid var(--rule);background:transparent;transition:background .2s,color .2s}
 .btn:hover{background:var(--ink);color:var(--bg)}
 .btn.pri{background:var(--ink);color:var(--bg)}
 .btn.pri:hover{background:transparent;color:var(--ink)}
-.btn[aria-disabled]{cursor:default;opacity:.6}
+.btn[aria-disabled]{cursor:default;opacity:.55}
 .btn[aria-disabled]:hover{background:transparent;color:var(--ink)}
-
-.proj+.proj{margin-top:clamp(64px,10vh,110px)}
-.mock{position:relative;border:1px solid var(--rule);background:#0c0c0c;padding:8px}
-.mock img,.mock svg{width:100%;height:auto;display:block}
-.proj h3{font:400 clamp(36px,3.6vw,52px)/1 var(--serif);margin:26px 0 12px;letter-spacing:-.01em}
-.proj ul{margin:16px 0 0;padding-left:18px;color:var(--dim)}
-.proj li{margin:4px 0}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
-.chip{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;padding:5px 9px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
-.lockbadge{position:absolute;top:18px;right:18px;display:inline-flex;align-items:center;gap:6px;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:6px 10px;background:var(--ink);color:var(--bg)}
-.more{display:flex;justify-content:space-between;align-items:center;margin-top:clamp(64px,10vh,110px);padding:22px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);text-decoration:none;font-weight:600}
-.more:hover span:last-child{transform:translate(4px,-4px)}
+.more{display:flex;justify-content:space-between;align-items:center;margin-top:28px;padding:20px 0;border-bottom:1px solid var(--rule);text-decoration:none;font-weight:600}
 .more span:last-child{transition:transform .25s}
+.more:hover span:last-child{transform:translate(4px,-4px)}
 
-.xp{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-.xp li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px 18px;padding:28px 0;border-bottom:1px solid var(--line)}
-.xp .n{font:500 12px/2.2 var(--mono);color:var(--faint)}
-.xp h3{margin:0 0 6px;font-size:22px;font-weight:700;letter-spacing:-.015em}
+.xp{list-style:none;margin:0;padding:0}
+.xp li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.xp li:first-child{padding-top:0}
+.xp .n{font:500 12px/2 var(--mono);color:var(--faint)}
+.xp h3{margin:0 0 4px;font-size:19px;font-weight:700;letter-spacing:-.015em}
 .xp p{margin:0;color:var(--dim)}
-#experience{min-height:100svh;box-sizing:border-box}
-#experience .ch-body{align-self:center;padding-top:clamp(76px,10vh,110px);padding-bottom:clamp(40px,6vh,72px);max-width:900px}
-#experience .ch-head{margin-bottom:clamp(18px,3vh,32px)}
-#experience .xp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,3vw,44px)}
-#experience .xp li{grid-template-columns:30px minmax(0,1fr);gap:4px 12px;padding:clamp(14px,2.2vh,22px) 0}
-#experience .xp li:last-child{grid-column:1/-1}
-#experience .xp h3{font-size:clamp(17px,1.4vw,20px);margin-bottom:4px}
-#experience .xp p{font-size:14.5px;line-height:1.5}
-#experience .panel{height:100svh}
 
-.stack,.solo{display:block;border-top:1px solid var(--line)}
-.stack .ch-body,.solo .ch-body{max-width:1240px;margin:0 auto}
-.solo .ch-body>:not(.ch-head){max-width:720px}
-.stack-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:start}
-.apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
-.app{aspect-ratio:1;background:none;border:0;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);cursor:pointer;display:grid;place-content:center;justify-items:center;gap:6px;padding:6px;font-size:12px;color:var(--dim);transition:background .2s,color .2s}
-.app b{font:400 clamp(26px,2.6vw,38px)/1 var(--serif);color:var(--ink)}
+.stack-grid{display:grid;gap:24px}
+.apps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.app{aspect-ratio:1;background:none;border:0;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);cursor:pointer;display:grid;place-content:center;justify-items:center;gap:4px;padding:6px;font-size:11px;color:var(--dim);transition:background .2s,color .2s}
+.app b{font:400 clamp(24px,2.2vw,34px)/1 var(--serif);color:var(--ink)}
 .app:hover,.app.hit{background:var(--ink);color:var(--bg)}
 .app:hover b,.app.hit b{color:var(--bg)}
 .term{border:1px solid var(--rule);background:#070707;font:13px/1.65 var(--mono)}
 .term-bar{display:flex;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line)}
 .term-bar i{width:10px;height:10px;border-radius:50%;border:1px solid var(--faint)}
-.term-out{padding:14px 16px 4px;height:320px;overflow:auto;white-space:pre-wrap;color:#e5e5e5}
+.term-out{padding:14px 16px 4px;height:260px;overflow:auto;white-space:pre-wrap;color:#e5e5e5}
 .term-out .c{color:#fff;font-weight:500}
 .term-line{display:flex;gap:8px;padding:0 16px 14px}
 .term-line span{color:var(--dim);white-space:nowrap}
 .term-line input{flex:1;background:none;border:0;outline:0;color:var(--ink);font:16px var(--mono);padding:0;min-height:26px}
 
-.mail{display:grid;border:1px solid var(--rule);background:rgba(10,10,10,.6);margin-top:32px}
+.mail{display:grid;border:1px solid var(--rule);margin-top:28px}
 .mail label{display:flex;gap:10px;align-items:center;padding:0 14px;border-bottom:1px solid var(--line);min-height:50px;color:var(--faint);font-size:14px}
 .mail input,.mail textarea{flex:1;background:none;border:0;outline:0;color:var(--ink);font:16px var(--sans);padding:10px 0}
 .mail textarea{min-height:160px;resize:vertical;padding:14px}
 .to-chip{color:var(--ink);overflow-wrap:anywhere}
-.small{font-size:13px;color:var(--faint);margin-top:20px}
 
-footer{border-top:1px solid var(--line);padding:28px var(--pad) 40px;color:var(--faint);font:12px var(--mono)}
+footer{margin-top:clamp(96px,16vh,170px);padding:28px 0 40px;border-top:1px solid var(--line);color:var(--faint);font:12px var(--mono)}
 
-#toasts{position:fixed;top:64px;right:12px;z-index:80;display:grid;gap:10px;width:min(340px,calc(100vw - 24px))}
+#toasts{position:fixed;top:16px;right:12px;z-index:80;display:grid;gap:10px;width:min(340px,calc(100vw - 24px))}
 .toast{padding:14px 16px;background:var(--ink);color:var(--bg);animation:tin .45s var(--ease)}
 .toast.out{animation:tout .35s forwards}
 .toast b{display:block;font-size:14px}
@@ -142,44 +135,31 @@ footer{border-top:1px solid var(--line);padding:28px var(--pad) 40px;color:var(-
 .bar i{display:block;height:100%;background:var(--ink)}
 #fx{position:fixed;inset:0;z-index:85;pointer-events:none;width:100%;height:100%}
 
-@media (max-width:900px){
-  .ch,.ch.flip{grid-template-columns:minmax(0,1fr)}
-  .ch.flip .panel{order:0}
-  .panel{position:relative;height:72svh}
-  #experience{min-height:0}
-  #experience .panel{height:72svh}
-  #experience .ch-body{padding:56px var(--pad) 72px}
-  .ch-body{padding:56px var(--pad) 72px}
-  .stack-grid{grid-template-columns:minmax(0,1fr)}
+@media (max-width:1000px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:0}
+  .side{position:relative;height:auto;padding:56px 0 8px}
+  .toc,.side-panel{display:none}
+  .content{padding-top:56px}
+  .apps{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media (max-width:560px){
-  .nav{gap:14px;padding:16px 18px;font-size:12px}
-  .nav .gh{display:none}
   .roles{flex-direction:column;gap:4px}
   .roles li+li::before{content:none}
   .apps{grid-template-columns:repeat(3,minmax(0,1fr))}
   .xp li{grid-template-columns:minmax(0,1fr)}
-  #experience .xp{grid-template-columns:minmax(0,1fr)}
-  .term-out{height:260px}
+  .xp .n{line-height:1}
+  .term-out{height:240px}
 }
+@media (hover:none){.shot img{filter:none}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .panel{clip-path:none;transition:none}
-  .panel img{transform:none;transition:none}
+  .side-panel img,.shot img{transition:none;transform:none}
   .toast,.toast.out{animation:none}
 }
 </style>
 </head>
 <body>
-<nav class="nav" aria-label="Main">
-  <a class="home" href="#top">misty</a>
-  <a href="#projects">Projects</a>
-  <a href="#experience">Experience</a>
-  <a href="#stack">Stack</a>
-  <a href="#contact">Contact</a>
-  <a class="gh" href="https://github.com/mistydrink" target="_blank" rel="noopener" aria-label="GitHub"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
-</nav>
-
+<a class="skip" href="#projects">Skip to projects</a>
 <header class="hero" id="top">
   <div class="scene" aria-hidden="true">
     <div class="scene-in" id="scene">
@@ -197,119 +177,93 @@ footer{border-top:1px solid var(--line);padding:28px var(--pad) 40px;color:var(-
   </div>
 </header>
 
-<main>
-  <section class="ch flip" id="about" aria-labelledby="about-h">
-    <figure class="panel"><img src="img/stargazer.webp" width="2056" height="2400" loading="lazy" decoding="async" alt="" style="object-position:55% 35%"></figure>
-    <div class="ch-body">
-      <div class="ch-head"><span class="ch-no">01</span><h2 id="about-h">About</h2></div>
-      <p class="big">I build websites and web apps, make games and Minecraft mods, and work as a fintech developer.</p>
-      <div class="btns">
-        <a class="btn pri" href="#projects">See my projects</a>
-        <a class="btn" href="https://github.com/mistydrink" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
+<div class="shell">
+  <aside class="side">
+    <a class="name" href="#top">misty</a>
+    <p class="role">Web · game · fintech developer</p>
+    <p class="bio">I build websites and web apps, make games and Minecraft mods, and write software for finance.</p>
+    <nav class="toc" aria-label="Sections">
+      <a href="#projects"><i></i>Projects</a>
+      <a href="#experience"><i></i>Experience</a>
+      <a href="#stack"><i></i>Stack</a>
+      <a href="#contact"><i></i>Contact</a>
+    </nav>
+    <figure class="side-panel" aria-hidden="true">
+      <img data-k="projects" class="on" src="img/ridge.webp" alt="" style="object-position:62% 45%">
+      <img data-k="experience" src="img/storm.webp" alt="" loading="lazy" style="object-position:72% 50%">
+      <img data-k="stack" src="img/stargazer.webp" alt="" loading="lazy" style="object-position:55% 30%">
+      <img data-k="contact" src="img/stargazer.webp" alt="" loading="lazy" style="object-position:55% 70%">
+    </figure>
+    <div class="socials">
+      <a href="https://github.com/mistydrink" target="_blank" rel="noopener" aria-label="GitHub"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <a href="mailto:mistydrinkm@gmail.com" aria-label="Email"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg></a>
     </div>
-  </section>
+  </aside>
 
-  <section class="ch" id="projects" aria-labelledby="projects-h">
-    <figure class="panel"><img src="img/ridge.webp" width="1690" height="2400" loading="lazy" decoding="async" alt="" style="object-position:62% 50%"></figure>
-    <div class="ch-body">
-      <div class="ch-head"><span class="ch-no">02</span><h2 id="projects-h">Projects</h2></div>
-      <div class="proj">
-        <div class="mock"><img src="img/openreview.webp" width="1380" height="900" loading="lazy" decoding="async" alt="Open Review grading 10. Nxb5 as brilliant in the Opera Game, with accuracy scores and move grades"></div>
-        <div>
-          <h3>Open Review</h3>
-          <p class="lead">Free chess game review that runs Stockfish 17 right in your browser. Paste a PGN or import your recent games from Chess.com or Lichess, and every move gets graded from Brilliant to Blunder, with accuracy scores, an evaluation graph and the engine's best move drawn on the board. No server and no paywall, and your games never leave the page.</p>
-          <ul>
-            <li>Practice mode turns your mistakes into puzzles</li>
-            <li>Insights across all your saved reviews</li>
-            <li>Share links that carry the whole review in the URL</li>
-            <li>Works offline and installs as an app</li>
-          </ul>
-          <div class="chips"><span class="chip">JavaScript</span><span class="chip">WebAssembly</span><span class="chip">Stockfish 17</span><span class="chip">PWA</span><span class="chip">GPLv3</span></div>
-          <div class="btns">
-            <a class="btn pri" href="https://mistydrink.github.io/open-review/" target="_blank" rel="noopener">Open live site ↗</a>
-            <a class="btn" href="https://github.com/mistydrink/open-review" target="_blank" rel="noopener">View source ↗</a>
-          </div>
-        </div>
-      </div>
-      <div class="proj">
-        <div class="mock"><img src="img/sitestarter.webp" width="1380" height="900" loading="lazy" decoding="async" alt="Site Starter landing page: a 3D phone showing a laundromat website in the Liquid glass look"></div>
-        <div>
-          <h3>Site Starter</h3>
-          <p class="lead">A website builder for local businesses that don't have a website yet. Owners pick a look, add their hours, prices and phone number, and get a site that works on every phone. The landing page shows it on a 3D phone you can turn and scroll, with a working call screen.</p>
-          <ul>
-            <li>Six looks in a 3D ring: Liquid glass, Storefront, Bento, Chalkboard, Dusk and Classic</li>
-            <li>Click any block in the preview to edit or hide it</li>
-            <li>Light, dark and midnight themes, plus color-blind schemes</li>
-            <li>Automatic "Open now" from the hours, QR flyer, one-file export</li>
-          </ul>
-          <div class="chips"><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Future business</span></div>
-          <div class="btns">
-            <a class="btn pri" href="https://mistydrink.github.io/sitestarter/" target="_blank" rel="noopener">Open live site ↗</a>
-            <a class="btn" href="https://github.com/mistydrink/sitestarter" target="_blank" rel="noopener">View source ↗</a>
-          </div>
-        </div>
-      </div>
-      <div class="proj">
-        <div class="mock"><img src="img/moonrise.webp" width="1380" height="900" loading="lazy" decoding="async" alt="Moonrise landing page: a moon behind ribbed glass with the headline A trading agent for the overnight session"></div>
-        <div>
-          <h3>Moonrise</h3>
-          <p class="lead">The product page for a trading agent that watches five index futures overnight and calls the setups it trusts. It opens with an ASCII moonrise that builds the whole first screen out of glyphs, then hands off to a live WebGL moon that follows your cursor and pulses on market ticks.</p>
-          <ul>
-            <li>ASCII intro rendered in Rust and WebAssembly, under 190 KB for the whole page</li>
-            <li>Live prices, backtest figures and a call card from the agent</li>
-            <li>Pricing, FAQ, legal pages and a Go backend for accounts and Stripe</li>
-            <li>Reduced motion and no-WebGL fallbacks</li>
-          </ul>
-          <div class="chips"><span class="chip">Rust</span><span class="chip">WebAssembly</span><span class="chip">WebGL</span><span class="chip">Go</span><span class="chip">Fintech</span><span class="chip">In development</span></div>
-          <div class="btns">
-            <a class="btn pri" href="https://moonrise-sigma.vercel.app/" target="_blank" rel="noopener">Open live site ↗</a>
-          </div>
-        </div>
-      </div>
-      <div class="proj">
-        <div class="mock">
-          <img src="img/parallax.webp" width="1380" height="900" loading="lazy" decoding="async" alt="Parallax landing page: original code, the code rebuilt from an explanation, and 4 of 5 tests passing">
-          <span class="lockbadge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private</span>
-        </div>
-        <div>
-          <h3>Parallax</h3>
-          <p class="lead">Manual coding is fading, but knowing what code does still matters. You explain a piece of code in your own words, an AI rebuilds the code from your explanation, and real tests check whether you actually understood it. Then it asks a follow-up question to push you further. I'm building it to teach myself and others.</p>
-          <div class="chips"><span class="chip">AI</span><span class="chip">Education</span><span class="chip">Code comprehension</span><span class="chip">In research</span></div>
-          <div class="btns"><a class="btn pri" href="https://github.com/mistydrink/Parallax" target="_blank" rel="noopener">Look at the progress ↗</a></div>
-        </div>
-      </div>
-      <div class="proj">
-        <div class="mock">
-          <svg id="mkt" viewBox="0 0 460 300" role="group" aria-label="Stock and token prices" font-family="Inter,system-ui,sans-serif"><rect width="460" height="300" rx="12" fill="#0c0c0c"/></svg>
-          <span class="lockbadge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private</span>
-        </div>
-        <div>
-          <h3>Stocks &amp; Token Trader</h3>
-          <p class="lead">A trading dashboard for stocks and crypto tokens: charts, a watchlist and buying and selling, all in one place. It's still private while I build it, so there's no public link yet.</p>
-          <div class="chips"><span class="chip">Fintech</span><span class="chip">Stocks</span><span class="chip">Crypto tokens</span><span class="chip">In development</span></div>
-          <div class="btns"><span class="btn" aria-disabled="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private · coming soon</span></div>
-        </div>
-      </div>
-      <div class="proj">
-        <div class="mock">
-          <img src="img/nebula.webp" width="1380" height="900" loading="lazy" decoding="async" alt="Screenshots of Nebula: the full player in the purple theme and the mini player in teal, red and blue themes">
-        </div>
-        <div>
-          <h3>Nebula Player</h3>
-          <p class="lead">A tiny music player written in Rust for macOS and Windows, with a macOS-style purple glass window, six themes and a mini player. Paste a Spotify playlist link and it plays through your Spotify app, so it stays light: about a 7 MB download, with no browser engine inside.</p>
-          <div class="chips"><span class="chip">Rust</span><span class="chip">egui</span><span class="chip">macOS</span><span class="chip">Windows</span><span class="chip">Spotify API</span></div>
-          <div class="btns"><a class="btn pri" href="https://github.com/mistydrink/nebula" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>View on GitHub</a></div>
-        </div>
-      </div>
-      <a class="more" href="https://github.com/mistydrink" target="_blank" rel="noopener"><span>More experiments on github.com/mistydrink</span><span>↗</span></a>
-    </div>
-  </section>
+  <main class="content">
+    <section class="sec" id="projects" aria-labelledby="projects-h">
+      <div class="sec-h"><h2 id="projects-h">Projects</h2><span>07</span></div>
+      <article class="pj">
+        <a class="shot" href="https://moonrise-sigma.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/moonrise.webp" width="1380" height="900" loading="lazy" decoding="async" alt="Moonrise landing page: a moon behind ribbed glass with the headline A trading agent for the overnight session"></a>
+        <div class="pj-meta"><b>01</b><span>Fintech</span><span>In development</span></div>
+        <h3><a href="https://moonrise-sigma.vercel.app/" target="_blank" rel="noopener">Moonrise</a></h3>
+        <p class="lead">A trading agent that watches five index futures overnight and calls the setups it trusts. The site opens with an ASCII moonrise rendered in Rust and WebAssembly that builds the first screen out of glyphs, then hands off to a live WebGL moon, with live prices, backtests and a Go backend for accounts and payments.</p>
+        <ul class="chips"><li>Rust</li><li>WebAssembly</li><li>WebGL</li><li>Go</li></ul>
+        <div class="links"><a class="btn pri" href="https://moonrise-sigma.vercel.app/" target="_blank" rel="noopener">Open live site ↗</a></div>
+      </article>
+      <article class="pj">
+        <div class="shot"><img src="img/parallax.webp" width="1380" height="900" loading="lazy" decoding="async" alt="Parallax landing page: original code, the code rebuilt from an explanation, and 4 of 5 tests passing"><span class="badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private</span></div>
+        <div class="pj-meta"><b>02</b><span>AI</span><span>In research</span></div>
+        <h3>Parallax</h3>
+        <p class="lead">You explain a piece of code in your own words, an AI rebuilds the code from your explanation, and real tests check whether you actually understood it. Then it asks a follow-up question to push you further.</p>
+        <ul class="chips"><li>AI</li><li>Education</li><li>Code comprehension</li></ul>
+        <div class="links"><a class="btn pri" href="https://github.com/mistydrink/Parallax" target="_blank" rel="noopener">Look at the progress ↗</a></div>
+      </article>
+      <article class="pj">
+        <a class="shot" href="https://mistydrink.github.io/open-review/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/openreview.webp" width="1380" height="900" loading="lazy" decoding="async" alt="Open Review grading 10. Nxb5 as brilliant in the Opera Game, with accuracy scores and move grades"></a>
+        <div class="pj-meta"><b>03</b><span>Chess</span><span>Live</span></div>
+        <h3><a href="https://mistydrink.github.io/open-review/" target="_blank" rel="noopener">Open Review</a></h3>
+        <p class="lead">Free chess game review that runs Stockfish 17 in your browser. Import games from Chess.com or Lichess and every move is graded from Brilliant to Blunder, with accuracy, an evaluation graph, practice puzzles from your mistakes and share links. No server, no paywall, works offline.</p>
+        <ul class="chips"><li>JavaScript</li><li>WebAssembly</li><li>Stockfish 17</li><li>PWA</li></ul>
+        <div class="links"><a class="btn pri" href="https://mistydrink.github.io/open-review/" target="_blank" rel="noopener">Open live site ↗</a><a class="btn" href="https://github.com/mistydrink/open-review" target="_blank" rel="noopener">View source ↗</a></div>
+      </article>
+      <article class="pj">
+        <a class="shot" href="https://mistydrink.github.io/ascii-galllery/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/ascii.webp" width="1380" height="900" loading="lazy" decoding="async" alt="The ASCII Gallery home page: the word ascii drawn in glowing ASCII characters"></a>
+        <div class="pj-meta"><b>04</b><span>Art</span><span>Live</span></div>
+        <h3><a href="https://mistydrink.github.io/ascii-galllery/" target="_blank" rel="noopener">ASCII Gallery</a></h3>
+        <p class="lead">A gallery of colour ASCII art that runs live in the page instead of as video: drag to orbit the black hole, click the rose to bloom. Every piece opens fullscreen with its source code below it, and a built-in maker turns your own videos and images into ASCII.</p>
+        <ul class="chips"><li>JavaScript</li><li>Canvas</li><li>Open source</li></ul>
+        <div class="links"><a class="btn pri" href="https://mistydrink.github.io/ascii-galllery/" target="_blank" rel="noopener">Open live site ↗</a><a class="btn" href="https://github.com/mistydrink/ascii-galllery" target="_blank" rel="noopener">View source ↗</a></div>
+      </article>
+      <article class="pj">
+        <a class="shot" href="https://mistydrink.github.io/sitestarter/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/sitestarter.webp" width="1380" height="900" loading="lazy" decoding="async" alt="Site Starter landing page: a 3D phone showing a laundromat website in the Liquid glass look"></a>
+        <div class="pj-meta"><b>05</b><span>Web</span><span>Live</span></div>
+        <h3><a href="https://mistydrink.github.io/sitestarter/" target="_blank" rel="noopener">Site Starter</a></h3>
+        <p class="lead">A website builder for local businesses that don't have a website yet. Owners pick one of six looks, add their hours, prices and phone number, and get a site that works on every phone, with an automatic open now sign, a QR flyer and one-file export.</p>
+        <ul class="chips"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+        <div class="links"><a class="btn pri" href="https://mistydrink.github.io/sitestarter/" target="_blank" rel="noopener">Open live site ↗</a><a class="btn" href="https://github.com/mistydrink/sitestarter" target="_blank" rel="noopener">View source ↗</a></div>
+      </article>
+      <article class="pj">
+        <div class="shot"><svg id="mkt" viewBox="0 0 460 300" role="group" aria-label="Stock and token prices" font-family="Inter,system-ui,sans-serif"><rect width="460" height="300" rx="12" fill="#0c0c0c"/></svg><span class="badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private</span></div>
+        <div class="pj-meta"><b>06</b><span>Fintech</span><span>Private</span></div>
+        <h3>Stocks &amp; Token Trader</h3>
+        <p class="lead">A trading dashboard for stocks and crypto tokens: charts, a watchlist and buying and selling in one place. Still private while I build it.</p>
+        <ul class="chips"><li>Fintech</li><li>Stocks</li><li>Crypto tokens</li></ul>
+        <div class="links"><span class="btn" aria-disabled="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private</span></div>
+      </article>
+      <article class="pj">
+        <a class="shot" href="https://github.com/mistydrink/nebula" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/nebula.webp" width="1380" height="900" loading="lazy" decoding="async" alt="Screenshots of Nebula: the full player and the mini player in several themes"></a>
+        <div class="pj-meta"><b>07</b><span>Desktop</span><span>Archived</span></div>
+        <h3><a href="https://github.com/mistydrink/nebula" target="_blank" rel="noopener">Nebula Player</a></h3>
+        <p class="lead">A tiny music player written in Rust for macOS and Windows, with six themes and a mini player. Paste a Spotify playlist link and it plays through your Spotify app, about a 7 MB download with no browser engine inside.</p>
+        <ul class="chips"><li>Rust</li><li>egui</li><li>Spotify API</li></ul>
+        <div class="links"><a class="btn pri" href="https://github.com/mistydrink/nebula" target="_blank" rel="noopener">View source ↗</a></div>
+      </article>
+      <a class="more" href="https://github.com/mistydrink" target="_blank" rel="noopener"><span>More on github.com/mistydrink</span><span>↗</span></a>
+    </section>
 
-  <section class="ch flip" id="experience" aria-labelledby="experience-h">
-    <figure class="panel"><img src="img/storm.webp" width="1230" height="2400" loading="lazy" decoding="async" alt="" style="object-position:72% 55%"></figure>
-    <div class="ch-body">
-      <div class="ch-head"><span class="ch-no">03</span><h2 id="experience-h">Experience</h2></div>
+    <section class="sec" id="experience" aria-labelledby="experience-h">
+      <div class="sec-h"><h2 id="experience-h">Experience</h2><span>05</span></div>
       <ol class="xp">
         <li><span class="n">01</span><div><h3>Web Developer</h3><p>Designs and builds fast, hand-made websites and web apps, from interactive front ends like this one to the code that runs behind them.</p></div></li>
         <li><span class="n">02</span><div><h3>Game Developer</h3><p>Builds games on Roblox and Java mods for Minecraft: new mechanics, systems and client-side tweaks, kept running smoothly across updates.</p></div></li>
@@ -317,12 +271,10 @@ footer{border-top:1px solid var(--line);padding:28px var(--pad) 40px;color:var(-
         <li><span class="n">04</span><div><h3>Open Source</h3><p>Made Open Review, a free chess analysis tool powered by Stockfish, and keeps the code public on GitHub for anyone to use or learn from.</p></div></li>
         <li><span class="n">05</span><div><h3>Roblox Developer &amp; Programmer</h3><p>Builds and scripts Roblox games in Lua (Luau): gameplay systems, UI and the code that makes a world actually work.</p></div></li>
       </ol>
-    </div>
-  </section>
+    </section>
 
-  <section class="stack" id="stack" aria-labelledby="stack-h">
-    <div class="ch-body">
-      <div class="ch-head"><span class="ch-no">04</span><h2 id="stack-h">Tech stack</h2></div>
+    <section class="sec" id="stack" aria-labelledby="stack-h">
+      <div class="sec-h"><h2 id="stack-h">Stack</h2><span>12</span></div>
       <div class="stack-grid">
         <div class="apps" id="apps"></div>
         <div class="term">
@@ -331,29 +283,25 @@ footer{border-top:1px solid var(--line);padding:28px var(--pad) 40px;color:var(-
           <label class="term-line"><span>misty ~ %</span><input id="tin" autocomplete="off" spellcheck="false" aria-label="Terminal input"></label>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="solo" id="contact" aria-labelledby="contact-h">
-    <div class="ch-body">
-      <div class="ch-head"><span class="ch-no">05</span><h2 id="contact-h">Contact</h2></div>
+    <section class="sec" id="contact" aria-labelledby="contact-h">
+      <div class="sec-h"><h2 id="contact-h">Contact</h2></div>
       <p class="lead">Got a project, a mod idea or a job? Send me a message.</p>
       <form class="mail" id="mail">
         <label>To: <span class="to-chip">mistydrinkm@gmail.com</span></label>
         <label for="m-sub">Subject: <input id="m-sub" name="subject" placeholder="Hello"></label>
         <textarea id="m-body" name="body" aria-label="Message" placeholder="Write your message…"></textarea>
       </form>
-      <div class="btns">
+      <div class="links">
         <button class="btn pri" id="send" type="button">Send message</button>
         <button class="btn" id="copy" type="button">Copy email</button>
-        <a class="btn" href="https://github.com/mistydrink" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
-      <p class="small">Or email directly: mistydrinkm@gmail.com</p>
-    </div>
-  </section>
-</main>
+    </section>
 
-<footer>© 2026 misty</footer>
+    <footer>© 2026 misty</footer>
+  </main>
+</div>
 
 <div id="toasts" aria-live="polite"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -501,8 +449,15 @@ const Snow = (() => {
   return { kick, burst(k = 1) { gust = Math.max(gust, k); kick(); } };
 })();
 
-const panelObs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { $('.panel', en.target).classList.add('in'); panelObs.unobserve(en.target); } }), { rootMargin: '0px 0px -25% 0px' });
-$$('.ch').forEach(c => panelObs.observe(c));
+{
+  const links = $$('.toc a'), pics = $$('.side-panel img');
+  const show = id => {
+    links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
+    pics.forEach(p => p.classList.toggle('on', p.dataset.k === id));
+  };
+  const obs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) show(en.target.id); }), { rootMargin: '-35% 0px -60% 0px' });
+  $$('.sec').forEach(sec => obs.observe(sec));
+}
 
 const STACK = [
   ['Rust', 'Rs', 'cargo build: finished.'],
@@ -669,11 +624,6 @@ console.log('misty · web, game and fintech developer');
   svg.addEventListener('pointerleave', () => { if (st.hover >= 0) { st.hover = -1; draw(); } });
   draw();
   fetch('data/markets.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (j && j.symbols) { st.data = j; draw(); } }).catch(() => {});
-}
-{
-  const nav = $('.nav'), hero = $('#top');
-  const set = () => nav.classList.toggle('solid', hero.getBoundingClientRect().bottom < nav.offsetHeight + 8);
-  addEventListener('scroll', set, { passive: true }); addEventListener('resize', set); set();
 }
 }
 </script>
