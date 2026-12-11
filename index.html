@@ -112,7 +112,8 @@ a.shot:hover img,.pj:hover .shot img{transform:scale(1.025);filter:grayscale(0)}
 .mail{display:grid;border:1px solid var(--rule);margin-top:28px}
 .mail label{display:flex;gap:10px;align-items:center;padding:0 14px;border-bottom:1px solid var(--line);min-height:50px;color:var(--faint);font-size:14px}
 .mail input,.mail textarea{flex:1;background:none;border:0;outline:0;color:var(--ink);font:16px var(--sans);padding:10px 0}
-.mail textarea{min-height:160px;resize:vertical;padding:14px}
+.mail textarea{min-height:160px;resize:vertical;padding:4px 14px 14px}
+.mail .msg-l{border-bottom:0;min-height:0;padding-top:14px}
 .to-chip{color:var(--ink);overflow-wrap:anywhere}
 
 footer{margin-top:clamp(96px,16vh,170px);padding:28px 0 40px;border-top:1px solid var(--line);color:var(--faint);font:12px var(--mono)}
@@ -291,7 +292,8 @@ footer{margin-top:clamp(96px,16vh,170px);padding:28px 0 40px;border-top:1px soli
       <form class="mail" id="mail">
         <label>To: <span class="to-chip">mistydrinkm@gmail.com</span></label>
         <label for="m-sub">Subject: <input id="m-sub" name="subject" placeholder="Hello"></label>
-        <textarea id="m-body" name="body" aria-label="Message" placeholder="Write your message…"></textarea>
+        <label class="msg-l" for="m-body">Message:</label>
+        <textarea id="m-body" name="body" placeholder="Write your message…"></textarea>
       </form>
       <div class="links">
         <button class="btn pri" id="send" type="button">Send message</button>
