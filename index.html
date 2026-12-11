@@ -57,9 +57,9 @@ img{display:block;max-width:100%}
 .sec-h span{font:500 12px var(--mono);color:var(--faint);letter-spacing:.08em}
 .lead{color:var(--dim);margin:0;max-width:62ch}
 
-.pj{display:block;padding:clamp(28px,4vh,40px) 0;border-bottom:1px solid var(--line)}
+.pj{display:block;padding:clamp(28px,4vh,40px) 0;border-bottom:1px dashed rgba(236,236,236,.16)}
 .pj:first-of-type{padding-top:0}
-.shot{position:relative;display:block;overflow:hidden;border:1px solid var(--line);background:#0c0c0c;aspect-ratio:46/30}
+.shot{position:relative;display:block;overflow:hidden;border:1px dashed rgba(236,236,236,.3);padding:8px;background:#050505;aspect-ratio:46/30}
 .shot img,.shot svg{width:100%;height:100%;object-fit:cover;object-position:top;display:block;filter:grayscale(1);transition:transform .9s var(--ease),filter .6s ease}
 a.shot:hover img,.pj:hover .shot img{transform:scale(1.025);filter:grayscale(0)}
 .badge{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:6px;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:6px 10px;background:var(--ink);color:var(--bg)}
@@ -69,7 +69,9 @@ a.shot:hover img,.pj:hover .shot img{transform:scale(1.025);filter:grayscale(0)}
 .pj h3 a{text-decoration:none}
 .pj h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px;padding:0;list-style:none}
-.chips li{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.04em;padding:5px 9px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.chips li{font:500 12px var(--mono);text-transform:lowercase;color:var(--dim);white-space:nowrap}
+.chips li::before{content:"["}
+.chips li::after{content:"]"}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;text-decoration:none;font-weight:600;font-size:14px;cursor:pointer;border:1px solid var(--rule);background:transparent;transition:background .2s,color .2s}
 .btn:hover{background:var(--ink);color:var(--bg)}
