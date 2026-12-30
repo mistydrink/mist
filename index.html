@@ -642,7 +642,8 @@ console.log('misty · web, game and fintech developer');
   gal.style.setProperty('--n', n);
   const measure = () => {
     const r = gal.getBoundingClientRect(), span = gal.offsetHeight - innerHeight;
-    want = clamp(-r.top / Math.max(span, 1)) * (n - 1);
+    const t = clamp(-r.top / Math.max(span, 1)) * (n - 1), i = Math.floor(t), e = clamp((t - i - 0.3) / 0.4);
+    want = Math.min(n - 1, i + e * e * (3 - 2 * e));
   };
   const draw = () => {
     raf = 0;
