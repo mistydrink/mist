@@ -651,7 +651,7 @@ console.log('misty · web, game and fintech developer');
     if (!live.matches) { cards.forEach(c => { c.style.transform = ''; c.style.opacity = ''; c.classList.add('on'); }); return; }
     cur += (want - cur) * 0.12;
     if (Math.abs(want - cur) < 0.001) cur = want;
-    const on = Math.round(cur);
+    const near = Math.round(cur), on = Math.abs(cur - near) < 0.28 ? near : -1;
     cards.forEach((c, i) => {
       const d = i - cur, a = Math.min(Math.abs(d), 2), sg = Math.sign(d);
       const y = sg * (a <= 1 ? a * 540 : 540 + (a - 1) * 140), z = -a * 520, rx = -sg * Math.min(a, 1) * 30;
@@ -663,7 +663,7 @@ console.log('misty · web, game and fintech developer');
     if (on !== active) {
       active = on;
       cards.forEach((c, i) => c.classList.toggle('on', i === on));
-      if (count) count.textContent = String(on + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0');
+      if (count && on >= 0) count.textContent = String(on + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0');
     }
     if (cur !== want) raf = requestAnimationFrame(draw);
   };
