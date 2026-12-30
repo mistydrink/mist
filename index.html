@@ -70,15 +70,17 @@ a.shot:hover img,.pj:hover .shot img{transform:scale(1.025);filter:grayscale(0)}
 .gal-stage{position:relative}
 @media (min-width:1001px) and (prefers-reduced-motion:no-preference){
   .gal{position:relative;height:calc(var(--n,5) * 80svh)}
-  .gal-stage{position:sticky;top:0;height:100svh;perspective:1100px;perspective-origin:50% 42%;overflow:hidden}
-  .gal-world{position:absolute;inset:0;transform-style:preserve-3d}
+  .gal-stage{position:sticky;top:0;height:100svh}
+  .gal-world{position:absolute;inset:0}
   .gal .pj{position:absolute;top:50%;left:50%;width:min(540px,92%);margin:0;padding:18px 18px 22px;border:1px dashed rgba(236,236,236,.22);background:#050505;will-change:transform,opacity;backface-visibility:hidden}
   .gal .pj:first-of-type{padding-top:18px}
   .gal .pj .pj-meta,.gal .pj h3,.gal .pj .lead,.gal .pj .chips,.gal .pj .links{transition:opacity .45s ease}
   .gal .pj:not(.on) .pj-meta,.gal .pj:not(.on) h3,.gal .pj:not(.on) .lead,.gal .pj:not(.on) .chips,.gal .pj:not(.on) .links{opacity:0}
-  .gal .pj:not(.on) .shot img{filter:grayscale(1) brightness(.7)}
-  .gal .pj.on .shot img{filter:grayscale(0)}
-  .gal .pj:not(.on){pointer-events:none}
+  .gal .pj:not(.on) .shot img{filter:grayscale(1) brightness(.7);transform:none}
+  .gal .pj.on .shot img,.gal .pj:not(.on):hover .shot img{filter:grayscale(0) brightness(1)}
+  .gal .pj:not(.on){cursor:pointer}
+  .gal .pj:not(.on) .links,.gal .pj:not(.on) h3 a,.gal .pj:not(.on) .shot{pointer-events:none;visibility:hidden}
+  .gal .pj:not(.on) .shot{visibility:visible}
 }
 .pj-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:22px;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--faint)}
 .pj-meta b{font-weight:500;color:var(--ink)}
@@ -637,7 +639,6 @@ console.log('misty · web, game and fintech developer');
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const gal = $('#gal'), cards = $$('.gal .pj'), count = $('#gal-n'), n = cards.length;
   const live = matchMedia('(min-width:1001px) and (prefers-reduced-motion:no-preference)');
-  const D = 900;
   let cur = 0, want = 0, raf = 0, active = -1;
   gal.style.setProperty('--n', n);
   const measure = () => {
@@ -652,10 +653,10 @@ console.log('misty · web, game and fintech developer');
     if (Math.abs(want - cur) < 0.001) cur = want;
     const on = Math.round(cur);
     cards.forEach((c, i) => {
-      const d = i - cur, z = -d * D, side = i % 2 ? 1 : -1;
-      const x = side * Math.min(Math.abs(d), 1) * 180, ry = -side * Math.min(Math.abs(d), 1) * 14;
-      const o = d < 0 ? clamp(1 + d * 2.5) : d <= 1 ? 1 - d * 0.45 : clamp(0.55 - (d - 1) * 0.25);
-      c.style.transform = `translate(-50%,-50%) translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg)`;
+      const d = i - cur, a = Math.min(Math.abs(d), 2), sg = Math.sign(d);
+      const x = sg * (a <= 1 ? a * 270 : 270 + (a - 1) * 110), z = -a * 460, ry = -sg * Math.min(a, 1) * 32;
+      const o = a <= 1 ? 1 - a * 0.25 : clamp(0.75 - (a - 1) * 0.75);
+      c.style.transform = `translate(-50%,-50%) perspective(1300px) translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg)`;
       c.style.opacity = o.toFixed(3);
       c.style.zIndex = String(100 - Math.round(Math.abs(d) * 10));
     });
@@ -670,11 +671,14 @@ console.log('misty · web, game and fintech developer');
   addEventListener('scroll', kickGal, { passive: true });
   addEventListener('resize', kickGal);
   live.addEventListener('change', kickGal);
-  cards.forEach((c, i) => c.addEventListener('focusin', () => {
-    if (!live.matches) return;
+  const go = i => {
     const span = gal.offsetHeight - innerHeight;
-    scrollTo({ top: gal.getBoundingClientRect().top + scrollY + span * i / Math.max(n - 1, 1), behavior: 'smooth' });
-  }));
+    scrollTo({ top: gal.getBoundingClientRect().top + scrollY + span * i / Math.max(n - 1, 1), behavior: reduce ? 'auto' : 'smooth' });
+  };
+  cards.forEach((c, i) => {
+    c.addEventListener('focusin', () => { if (live.matches && i !== active) go(i); });
+    c.addEventListener('click', () => { if (live.matches && i !== active) go(i); });
+  });
   kickGal();
 }
 }
