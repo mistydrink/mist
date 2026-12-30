@@ -67,6 +67,19 @@ img{display:block;max-width:100%}
 .shot img,.shot svg{width:100%;height:100%;object-fit:cover;object-position:top;display:block;filter:grayscale(1);transition:transform .9s var(--ease),filter .6s ease}
 a.shot:hover img,.pj:hover .shot img{transform:scale(1.025);filter:grayscale(0)}
 .badge{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:6px;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:6px 10px;background:var(--ink);color:var(--bg)}
+.gal-stage{position:relative}
+@media (min-width:1001px) and (prefers-reduced-motion:no-preference){
+  .gal{position:relative;height:calc(var(--n,5) * 80svh)}
+  .gal-stage{position:sticky;top:0;height:100svh;perspective:1100px;perspective-origin:50% 42%;overflow:hidden}
+  .gal-world{position:absolute;inset:0;transform-style:preserve-3d}
+  .gal .pj{position:absolute;top:50%;left:50%;width:min(540px,92%);margin:0;padding:18px 18px 22px;border:1px dashed rgba(236,236,236,.22);background:#050505;will-change:transform,opacity;backface-visibility:hidden}
+  .gal .pj:first-of-type{padding-top:18px}
+  .gal .pj .pj-meta,.gal .pj h3,.gal .pj .lead,.gal .pj .chips,.gal .pj .links{transition:opacity .45s ease}
+  .gal .pj:not(.on) .pj-meta,.gal .pj:not(.on) h3,.gal .pj:not(.on) .lead,.gal .pj:not(.on) .chips,.gal .pj:not(.on) .links{opacity:0}
+  .gal .pj:not(.on) .shot img{filter:grayscale(1) brightness(.7)}
+  .gal .pj.on .shot img{filter:grayscale(0)}
+  .gal .pj:not(.on){pointer-events:none}
+}
 .pj-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:22px;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--faint)}
 .pj-meta b{font-weight:500;color:var(--ink)}
 .pj h3{text-wrap:balance;margin:10px 0 12px;font:800 clamp(28px,2.6vw,36px)/1.05 var(--serif);letter-spacing:-.03em;color:#fff}
@@ -188,7 +201,7 @@ footer{margin-top:clamp(96px,16vh,170px);padding:28px 0 40px;border-top:1px soli
   <main class="content">
     <section class="sec" id="projects" aria-labelledby="projects-h">
       <div class="sec-h"><h2 id="projects-h">Projects</h2><span id="gal-n">05</span></div>
-      <div class="gal" id="gal">
+      <div class="gal" id="gal" style="--n:5">
         <div class="gal-stage">
           <div class="gal-world">
       <article class="pj">
