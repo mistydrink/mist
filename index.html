@@ -654,7 +654,7 @@ console.log('misty · web, game and fintech developer');
     cards.forEach((c, i) => {
       const d = i - cur, z = -d * D, side = i % 2 ? 1 : -1;
       const x = side * Math.min(Math.abs(d), 1) * 180, ry = -side * Math.min(Math.abs(d), 1) * 14;
-      const o = d < 0 ? clamp(1 + d * 1.6) : clamp(1 - (d - 1) * 0.35) * (d > 0.5 ? 0.55 : 1);
+      const o = d < 0 ? clamp(1 + d * 2.5) : d <= 1 ? 1 - d * 0.45 : clamp(0.55 - (d - 1) * 0.25);
       c.style.transform = `translate(-50%,-50%) translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg)`;
       c.style.opacity = o.toFixed(3);
       c.style.zIndex = String(100 - Math.round(Math.abs(d) * 10));
