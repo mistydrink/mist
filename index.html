@@ -124,11 +124,8 @@ a.shot:hover img,.pj:hover .shot img{transform:scale(1.025);filter:grayscale(0)}
 .term-line span{color:var(--dim);white-space:nowrap}
 .term-line input{flex:1;background:none;border:0;outline:0;color:var(--ink);font:16px var(--mono);padding:0;min-height:26px}
 
-.mail{display:grid;border:1px solid var(--rule);margin-top:28px}
-.mail label{display:flex;gap:10px;align-items:center;padding:0 14px;border-bottom:1px solid var(--line);min-height:50px;color:var(--faint);font-size:14px}
-.mail input,.mail textarea{flex:1;background:none;border:0;outline:0;color:var(--ink);font:16px var(--sans);padding:10px 0}
-.mail textarea{min-height:160px;resize:vertical;padding:4px 14px 14px}
-.mail .msg-l{border-bottom:0;min-height:0;padding-top:14px}
+.mailto{display:inline-block;margin-top:22px;font:800 clamp(24px,3vw,40px)/1.15 var(--mono);letter-spacing:-.03em;color:#fff;text-decoration:none;overflow-wrap:anywhere;border-bottom:1px dashed rgba(236,236,236,.35);padding-bottom:6px}
+.mailto:hover{border-bottom-color:#fff}
 .to-chip{color:var(--ink);overflow-wrap:anywhere}
 
 footer{margin-top:clamp(96px,16vh,170px);padding:28px 0 40px;border-top:1px solid var(--line);color:var(--faint);font:12px var(--mono)}
@@ -278,14 +275,8 @@ footer{margin-top:clamp(96px,16vh,170px);padding:28px 0 40px;border-top:1px soli
     <section class="sec" id="contact" aria-labelledby="contact-h">
       <div class="sec-h"><h2 id="contact-h">Contact</h2></div>
       <p class="lead">Any inquiries? Email below.</p>
-      <form class="mail" id="mail">
-        <label>To: <span class="to-chip">mistydrinkm@gmail.com</span></label>
-        <label for="m-sub">Subject: <input id="m-sub" name="subject" placeholder="Hello"></label>
-        <label class="msg-l" for="m-body">Message:</label>
-        <textarea id="m-body" name="body" placeholder="Write your message…"></textarea>
-      </form>
+      <a class="mailto" href="mailto:mistydrinkm@gmail.com">mistydrinkm@gmail.com</a>
       <div class="links">
-        <button class="btn pri" id="send" type="button">Send message</button>
         <button class="btn" id="copy" type="button">Copy email</button>
       </div>
     </section>
@@ -539,12 +530,6 @@ out('Last login: just now on ttys042');
 out('type "help" to see what this terminal can do.');
 
 const EMAIL = 'mistydrinkm@gmail.com';
-$('#send').addEventListener('click', () => {
-  const sub = $('#m-sub').value.trim() || 'Hello';
-  const body = $('#m-body').value;
-  location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;
-  toast('Opening your mail app', `Your message is addressed to ${EMAIL}.`);
-});
 $('#copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(EMAIL); toast('Copied', EMAIL + ' is on your clipboard.'); }
   catch (e) { toast('Copy blocked', 'Your browser blocked it. The address is ' + EMAIL, true); }
